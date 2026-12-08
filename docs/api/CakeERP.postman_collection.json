@@ -1,0 +1,6025 @@
+{
+  "info": {
+    "_postman_id": "47680987-65c2-5989-9f05-6b1019f9820e",
+    "name": "CakeERP API",
+    "description": "Робоче місце технолога кондитерського виробництва (поверх 1С)\n\nЗгенеровано з docs/api/openapi.yaml (make api-types). Змінні колекції: baseUrl, username, password, lang; access заповнює запит токена.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "username",
+      "value": "admin"
+    },
+    {
+      "key": "password",
+      "value": "admin12345"
+    },
+    {
+      "key": "lang",
+      "value": "uk"
+    },
+    {
+      "key": "access",
+      "value": ""
+    },
+    {
+      "key": "refresh",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "auth",
+      "description": "Вхід: спершу «POST /api/auth/token/» — токен збережеться в змінну access сам.",
+      "item": [
+        {
+          "name": "POST /api/auth/token/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/token/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "token"
+              ]
+            },
+            "description": "Вхід за логіном і паролем (пара JWT) з окремим лімітом спроб з однієї адреси (`THROTTLE_LOGIN`).",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test('Токен отримано', () => pm.expect(data.access).to.be.a('string'));",
+                  "pm.collectionVariables.set('access', data.access);",
+                  "pm.collectionVariables.set('refresh', data.refresh);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/auth/google/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/google/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "google"
+              ]
+            },
+            "description": "Вхід через Google: ID-токен Google → пара JWT для наявного користувача з тією самою поштою.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"credential\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /api/auth/logout/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/logout/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Вихід: токен оновлення заноситься в чорний список, тож і його копія більше не дасть нового токена доступу.\n\nВідповідь завжди 204 — навіть для недійсного чи вже відкликаного токена (вихід не може «не вдатися»).",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /api/auth/options/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/options/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "options"
+              ]
+            },
+            "description": "Способи входу: Client ID Google (null — кнопки Google немає) і адреса форми відновлення пароля.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST /api/auth/refresh/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/refresh/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "refresh"
+              ]
+            },
+            "description": "Takes a refresh type JSON web token and returns an access type JSON web\ntoken if the refresh token is valid.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "analytics",
+      "item": [
+        {
+          "name": "GET /api/analytics/changes/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/changes/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "analytics",
+                "changes"
+              ],
+              "query": [
+                {
+                  "key": "date_from",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "date_to",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Найбільші зміни закупівельних цін і планової собівартості рецептур за період (за замовчуванням 30 днів)."
+          }
+        },
+        {
+          "name": "GET /api/analytics/cost-explain/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/cost-explain/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "analytics",
+                "cost-explain"
+              ],
+              "query": [
+                {
+                  "key": "date_from",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "date_to",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "recipe",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Чому змінилася собівартість 1 кг рецептури за період: внесок цін сировини, залишок, нові версії."
+          }
+        },
+        {
+          "name": "GET /api/analytics/cost-history/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/cost-history/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "analytics",
+                "cost-history"
+              ],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "recipe",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Розрахункова собівартість 1 кг рецептури за днями (щоденні знімки)."
+          }
+        },
+        {
+          "name": "GET /api/analytics/price-history/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/price-history/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "analytics",
+                "price-history"
+              ],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "ingredient",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Закупівельна ціна сировини за днями (з надходжень і ручних цін)."
+          }
+        },
+        {
+          "name": "GET /api/analytics/supplier-history/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/supplier-history/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "analytics",
+                "supplier-history"
+              ],
+              "query": [
+                {
+                  "key": "date_from",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "date_to",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "supplier",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Історія закупівель постачальника за період: ціни кожної сировини за датами і їх стабільність."
+          }
+        },
+        {
+          "name": "GET /api/analytics/suppliers/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/suppliers/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "analytics",
+                "suppliers"
+              ],
+              "query": [
+                {
+                  "key": "date_from",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "date_to",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Надійність постачальників за період (за замовчуванням рік): стабільність цін, підвищення, середня зміна."
+          }
+        }
+      ]
+    },
+    {
+      "name": "audit",
+      "item": [
+        {
+          "name": "GET /api/audit/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/audit/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "audit"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "entity",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "entity_id",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A search term."
+                },
+                {
+                  "key": "user",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`."
+          }
+        },
+        {
+          "name": "GET /api/audit/{id}/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/audit/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "audit",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this запис журналу дій."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "categories",
+      "item": [
+        {
+          "name": "GET /api/categories/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ],
+              "query": [
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A search term."
+                }
+              ]
+            },
+            "description": "Домішка для ModelViewSet: журнал аудиту створення/зміни та м'яке видалення замість справжнього."
+          }
+        },
+        {
+          "name": "POST /api/categories/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ]
+            },
+            "description": "Домішка для ModelViewSet: журнал аудиту створення/зміни та м'яке видалення замість справжнього.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /api/categories/{id}/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this категорія."
+                }
+              ]
+            },
+            "description": "Домішка для ModelViewSet: журнал аудиту створення/зміни та м'яке видалення замість справжнього."
+          }
+        },
+        {
+          "name": "PUT /api/categories/{id}/",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this категорія."
+                }
+              ]
+            },
+            "description": "Домішка для ModelViewSet: журнал аудиту створення/зміни та м'яке видалення замість справжнього.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH /api/categories/{id}/",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this категорія."
+                }
+              ]
+            },
+            "description": "Домішка для ModelViewSet: журнал аудиту створення/зміни та м'яке видалення замість справжнього.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/categories/{id}/",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this категорія."
+                }
+              ]
+            },
+            "description": "Домішка для ModelViewSet: журнал аудиту створення/зміни та м'яке видалення замість справжнього."
+          }
+        }
+      ]
+    },
+    {
+      "name": "client-address",
+      "item": [
+        {
+          "name": "GET /api/client-address/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/client-address/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "client-address"
+              ]
+            },
+            "description": "Адреса клієнта, як її бачить сервер, і сирі заголовки проксі: перевірка TRUSTED_PROXIES після деплою."
+          }
+        }
+      ]
+    },
+    {
+      "name": "dictionaries",
+      "item": [
+        {
+          "name": "GET /api/dictionaries/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/dictionaries/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dictionaries"
+              ]
+            },
+            "description": "Статичні довідники для UI (кешуються окремо для кожної мови)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "health",
+      "item": [
+        {
+          "name": "GET /api/health/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/health/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            },
+            "description": "Стан обох баз даних і черги.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ingredients",
+      "item": [
+        {
+          "name": "GET /api/ingredients/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ingredients/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ingredients"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "kind",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `RAW` - Сировина\n* `PACK` - Упаковка та витратні матеріали"
+                },
+                {
+                  "key": "linked",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "missing",
+                  "value": "",
+                  "disabled": true,
+                  "description": "сировина без ціни / харчової цінності / назви для етикетки / перевірених алергенів"
+                },
+                {
+                  "key": "needs_review",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A search term."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`."
+          }
+        },
+        {
+          "name": "POST /api/ingredients/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ingredients/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ingredients"
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /api/ingredients/nutrition-import/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ingredients/nutrition-import/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ingredients",
+                "nutrition-import"
+              ],
+              "query": [
+                {
+                  "key": "dry_run",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Завантаження заповненого шаблону: змінюються лише заповнені клітинки; `dry_run=1` — лише перевірка.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /api/ingredients/nutrition-stats/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ingredients/nutrition-stats/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ingredients",
+                "nutrition-stats"
+              ]
+            },
+            "description": "Звірка харчової цінності й СР: скільки сировини з рецептур не заповнено, для скількох є типові дані."
+          }
+        },
+        {
+          "name": "GET /api/ingredients/nutrition-template/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ingredients/nutrition-template/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ingredients",
+                "nutrition-template"
+              ],
+              "query": [
+                {
+                  "key": "missing",
+                  "value": "",
+                  "disabled": true,
+                  "description": "лише сировина без харчової цінності або СР"
+                },
+                {
+                  "key": "suggest",
+                  "value": "",
+                  "disabled": true,
+                  "description": "підставити типові значення в порожні клітинки"
+                },
+                {
+                  "key": "used",
+                  "value": "",
+                  "disabled": true,
+                  "description": "лише сировина з рецептур, спершу найуживаніша"
+                }
+              ]
+            },
+            "description": "Шаблон xlsx для масового заповнення харчової цінності, сухих речовин, складу й алергенів сировини."
+          }
+        },
+        {
+          "name": "POST /api/ingredients/solids-from-workbook/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ingredients/solids-from-workbook/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ingredients",
+                "solids-from-workbook"
+              ],
+              "query": [
+                {
+                  "key": "dry_run",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "СР, жир і цукор сировини з розрахункових листів файлу технолога (xlsx) у порожні поля карток.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /api/ingredients/supplier-comparison/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ingredients/supplier-comparison/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ingredients",
+                "supplier-comparison"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "only",
+                  "value": "",
+                  "disabled": true,
+                  "description": "multi — ≥ 2 актуальних постачальники, rose — хтось підняв ціну, cheaper — є дешевший за ціну собівартості"
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "частина назви сировини"
+                }
+              ]
+            },
+            "description": "Порівняння постачальників сировини: найдешевший, хто підняв ціну, економія за місяць (спершу найбільша)."
+          }
+        },
+        {
+          "name": "GET /api/ingredients/{id}/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ingredients/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ingredients",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this сировина / упаковка."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`."
+          }
+        },
+        {
+          "name": "PUT /api/ingredients/{id}/",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ingredients/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ingredients",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this сировина / упаковка."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH /api/ingredients/{id}/",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ingredients/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ingredients",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this сировина / упаковка."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"allergens\": [\n    \"\"\n  ],\n  \"name\": \"\",\n  \"kind\": \"RAW\",\n  \"unit\": \"kg\",\n  \"unit_mass_g\": \"1.000\",\n  \"waste_pct\": \"1.000\",\n  \"protein\": \"1.000\",\n  \"fat\": \"1.000\",\n  \"carbs\": \"1.000\",\n  \"fiber\": \"1.000\",\n  \"dry_matter_pct\": \"1.000\",\n  \"sugar_pct\": \"1.000\",\n  \"sat_fat\": \"1.000\",\n  \"salt\": \"1.000\",\n  \"label_name\": \"\",\n  \"composition\": \"\",\n  \"allergens_verified\": false,\n  \"storage\": \"\",\n  \"shelf_life_days\": 1,\n  \"ean\": \"\",\n  \"needs_review\": false,\n  \"note\": \"\",\n  \"category\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/ingredients/{id}/",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ingredients/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ingredients",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this сировина / упаковка."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`."
+          }
+        },
+        {
+          "name": "GET /api/ingredients/{id}/analogs/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ingredients/:id/analogs/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ingredients",
+                ":id",
+                "analogs"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this сировина / упаковка."
+                }
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "kind",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `RAW` - Сировина\n* `PACK` - Упаковка та витратні матеріали"
+                },
+                {
+                  "key": "needs_review",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A search term."
+                }
+              ]
+            },
+            "description": "Замінники сировини з 1С (регістр «Аналоги номенклатуры») із залишком кожного на складах."
+          }
+        },
+        {
+          "name": "GET /api/ingredients/{id}/supplier-impact/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ingredients/:id/supplier-impact/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ingredients",
+                ":id",
+                "supplier-impact"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this сировина / упаковка."
+                }
+              ]
+            },
+            "description": "Що буде із собівартістю виробів, якщо брати сировину в іншого постачальника: ₴ на 1 кг і за місяць."
+          }
+        },
+        {
+          "name": "GET /api/ingredients/{id}/suppliers/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ingredients/:id/suppliers/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ingredients",
+                ":id",
+                "suppliers"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this сировина / упаковка."
+                }
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "kind",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `RAW` - Сировина\n* `PACK` - Упаковка та витратні матеріали"
+                },
+                {
+                  "key": "needs_review",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A search term."
+                }
+              ]
+            },
+            "description": "Ціни закупівлі за рік по постачальниках (прибуткові накладні 1С): остання, мін./макс., зміна, історія."
+          }
+        }
+      ]
+    },
+    {
+      "name": "integration",
+      "item": [
+        {
+          "name": "POST /api/integration/1c/import/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/integration/1c/import/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "integration",
+                "1c",
+                "import"
+              ],
+              "query": [
+                {
+                  "key": "dry_run",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Завантаження JSON-файлу cakeerp-1c/1 з 1С. `dry_run=1` перевіряє й нічого не змінює.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /api/integration/1c/link-bulk/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/integration/1c/link-bulk/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "integration",
+                "1c",
+                "link-bulk"
+              ]
+            },
+            "description": "Прив'язати кілька пар одразу (технолог переглянув підказки й підтвердив їх однією кнопкою).\n\nКожна пара — окрема транзакція: помилка однієї не скасовує решту.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pairs\": [\n    {\n      \"record\": 1,\n      \"target\": 1\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /api/integration/1c/link-recipe/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/integration/1c/link-recipe/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "integration",
+                "1c",
+                "link-recipe"
+              ]
+            },
+            "description": "Прив'язати рецептуру з файлу технолога до рецептури з 1С: посилання на НФ і синоніми переходять на неї.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipe\": 1,\n  \"target\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /api/integration/1c/link/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/integration/1c/link/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "integration",
+                "1c",
+                "link"
+              ]
+            },
+            "description": "Прив'язати запис з файлу технолога до запису з 1С: рецептури, ціни й синоніми переходять на запис 1С.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ingredient\": 1,\n  \"target\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /api/integration/1c/log/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/integration/1c/log/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "integration",
+                "1c",
+                "log"
+              ],
+              "query": [
+                {
+                  "key": "direction",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `IMPORT` - Завантаження з 1С\n* `EXPORT` - Вивантаження в 1С"
+                },
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A search term."
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `OK` - Успішно\n* `PARTIAL` - З помилками\n* `DRY_RUN` - Перевірка\n* `ERROR` - Помилка"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "POST /api/integration/1c/pull/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/integration/1c/pull/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "integration",
+                "1c",
+                "pull"
+              ],
+              "query": [
+                {
+                  "key": "dry_run",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Отримати дані з HTTP-сервісу 1С зараз (ONEC_URL) та імпортувати їх."
+          }
+        },
+        {
+          "name": "POST /api/integration/1c/push/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/integration/1c/push/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "integration",
+                "1c",
+                "push"
+              ]
+            },
+            "description": "Пакет cakeerp-1c/1, який надсилає обробка 1С. Заголовок `Authorization: Bearer <ONEC_PUSH_TOKEN>`.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "GET /api/integration/1c/status/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/integration/1c/status/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "integration",
+                "1c",
+                "status"
+              ]
+            },
+            "description": "Чи налаштовано обмін (самі адреса й токен не показуються) і коли 1С востаннє надсилала пакет."
+          }
+        },
+        {
+          "name": "GET /api/integration/1c/unmatched/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/integration/1c/unmatched/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "integration",
+                "1c",
+                "unmatched"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "type",
+                  "value": "",
+                  "disabled": true,
+                  "description": "ingredient (за замовчуванням) або recipe"
+                }
+              ]
+            },
+            "description": "Сировина (або `type=recipe` — рецептури з файлу технолога) без GUID 1С з підказками (посторінково)."
+          }
+        },
+        {
+          "name": "POST /api/integration/1c/workbook/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/integration/1c/workbook/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "integration",
+                "1c",
+                "workbook"
+              ],
+              "query": [
+                {
+                  "key": "dry_run",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Імпорт файлу технолога (xlsx, xls; робочий файл або калькуляції «на підпис»): рецептури — чернетками,\nскладові — сировиною для зіставлення.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /api/integration/1c/workbook/compare/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/integration/1c/workbook/compare/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "integration",
+                "1c",
+                "workbook",
+                "compare"
+              ]
+            },
+            "description": "Що у файлі технолога (xlsx, xls) інакше, ніж у програмі: нові рецептури й зміни складу проти чинних версій.\nНічого не зберігає.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "me",
+      "item": [
+        {
+          "name": "GET /api/me/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/me/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "me"
+              ]
+            },
+            "description": "Власний профіль: GET — дані й права, PATCH — ПІБ, контакти, посада, мова, тема, сповіщення на email."
+          }
+        },
+        {
+          "name": "PATCH /api/me/",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/me/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "me"
+              ]
+            },
+            "description": "Власний профіль: GET — дані й права, PATCH — ПІБ, контакти, посада, мова, тема, сповіщення на email.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"last_name\": \"\",\n  \"first_name\": \"\",\n  \"patronymic\": \"\",\n  \"email\": \"\",\n  \"phone\": \"\",\n  \"position\": \"\",\n  \"language\": \"uk\",\n  \"theme\": \"system\",\n  \"email_notifications\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /api/me/avatar/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/me/avatar/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "me",
+                "avatar"
+              ]
+            },
+            "description": "Власний аватар: POST — завантажити (обрізаний у браузері; сервер ще раз нормалізує), DELETE — прибрати.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/me/avatar/",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/me/avatar/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "me",
+                "avatar"
+              ]
+            },
+            "description": "Власний аватар: POST — завантажити (обрізаний у браузері; сервер ще раз нормалізує), DELETE — прибрати."
+          }
+        },
+        {
+          "name": "POST /api/me/password/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/me/password/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "me",
+                "password"
+              ]
+            },
+            "description": "Зміна власного пароля (потрібен поточний пароль). Інші сеанси завершуються, а цей отримує нову пару JWT.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"new_password\": \"\",\n  \"old_password\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /api/me/totp/disable/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/me/totp/disable/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "me",
+                "totp",
+                "disable"
+              ]
+            },
+            "description": "Вимкнути власний двофакторний вхід (потрібен поточний пароль).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /api/me/totp/enable/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/me/totp/enable/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "me",
+                "totp",
+                "enable"
+              ]
+            },
+            "description": "Крок 2: перший код із застосунку підтверджує, що телефон налаштовано; відтепер вхід потребує коду.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /api/me/totp/setup/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/me/totp/setup/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "me",
+                "totp",
+                "setup"
+              ]
+            },
+            "description": "Крок 1 увімкнення двофакторного входу: новий секрет і QR-код для застосунку-автентифікатора."
+          }
+        }
+      ]
+    },
+    {
+      "name": "notifications",
+      "item": [
+        {
+          "name": "GET /api/notifications/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notifications"
+              ],
+              "query": [
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A search term."
+                }
+              ]
+            },
+            "description": "Сповіщення для ролі користувача; ?unread=1 — лише непрочитані."
+          }
+        },
+        {
+          "name": "POST /api/notifications/read-all/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/read-all/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "read-all"
+              ]
+            },
+            "description": "Сповіщення для ролі користувача; ?unread=1 — лише непрочитані.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /api/notifications/{id}/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this notification."
+                }
+              ]
+            },
+            "description": "Сповіщення для ролі користувача; ?unread=1 — лише непрочитані."
+          }
+        },
+        {
+          "name": "POST /api/notifications/{id}/read/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/:id/read/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                ":id",
+                "read"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this notification."
+                }
+              ]
+            },
+            "description": "Сповіщення для ролі користувача; ?unread=1 — лише непрочитані.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "prices",
+      "item": [
+        {
+          "name": "GET /api/prices/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/prices/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "prices"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "ingredient",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A search term."
+                },
+                {
+                  "key": "source",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `MANUAL` - Вручну\n* `IMPORT` - Імпорт\n* `1C` - 1С\n* `RECEIPT` - Прибуткова накладна"
+                },
+                {
+                  "key": "supplier",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "to_review",
+                  "value": "",
+                  "disabled": true,
+                  "description": "лише ціни з неперевіреною одиницею"
+                },
+                {
+                  "key": "unit_check",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `UNIT` - ціна в іншій одиниці\n* `OUTLIER` - ціна відрізняється від звичайної в рази"
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`."
+          }
+        },
+        {
+          "name": "POST /api/prices/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/prices/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "prices"
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-01-01\",\n  \"ingredient\": 1,\n  \"price\": \"1.000\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /api/prices/{id}/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/prices/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "prices",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this ціна."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`."
+          }
+        },
+        {
+          "name": "PUT /api/prices/{id}/",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/prices/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "prices",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this ціна."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-01-01\",\n  \"ingredient\": 1,\n  \"price\": \"1.000\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH /api/prices/{id}/",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/prices/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "prices",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this ціна."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-01-01\",\n  \"supplier\": \"\",\n  \"price\": \"1.000\",\n  \"source\": \"MANUAL\",\n  \"doc\": \"\",\n  \"ingredient\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/prices/{id}/",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/prices/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "prices",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this ціна."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`."
+          }
+        },
+        {
+          "name": "POST /api/prices/{id}/resolve-unit/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/prices/:id/resolve-unit/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "prices",
+                ":id",
+                "resolve-unit"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this ціна."
+                }
+              ]
+            },
+            "description": "Технолог перевірив одиницю ціни (docs/calc-rules.md §19): `pack_qty` — ціна за упаковку з N одиниць\nзакупівлі, ціна стане `ціна в джерелі / N`; без `pack_qty` — ціна правильна.\nЦіна повертається в собівартість.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pack_qty\": \"1.000\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "recipe-versions",
+      "item": [
+        {
+          "name": "GET /api/recipe-versions/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipe-versions/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipe-versions"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "recipe",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A search term."
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `DRAFT` - Чернетка\n* `PENDING` - На погодженні\n* `APPROVED` - Чинна\n* `SUPERSEDED` - Замінена"
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`."
+          }
+        },
+        {
+          "name": "POST /api/recipe-versions/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipe-versions/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipe-versions"
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipe\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /api/recipe-versions/approve-drafts/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipe-versions/approve-drafts/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipe-versions",
+                "approve-drafts"
+              ]
+            },
+            "description": "Масове затвердження готових чернеток (головний технолог). Без `versions` — усі готові.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"versions\": [\n    1\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /api/recipe-versions/drafts-summary/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipe-versions/drafts-summary/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipe-versions",
+                "drafts-summary"
+              ]
+            },
+            "description": "Скільки чернеток готові до затвердження і чому решта — ні (найчастіші причини)."
+          }
+        },
+        {
+          "name": "GET /api/recipe-versions/drafts/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipe-versions/drafts/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipe-versions",
+                "drafts"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "ready",
+                  "value": "",
+                  "disabled": true,
+                  "description": "true — готові до затвердження, false — із зауваженнями"
+                },
+                {
+                  "key": "reason",
+                  "value": "",
+                  "disabled": true,
+                  "description": "код причини з drafts-summary"
+                },
+                {
+                  "key": "recipe",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "refresh",
+                  "value": "",
+                  "disabled": true,
+                  "description": "перерахувати, не чекаючи кешу (5 хв)"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "sort",
+                  "value": "",
+                  "disabled": true,
+                  "description": "output — спершу ті, яких випускають найбільше (дані 1С)"
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `DRAFT` - Чернетка\n* `PENDING` - На погодженні\n* `APPROVED` - Чинна\n* `SUPERSEDED` - Замінена"
+                }
+              ]
+            },
+            "description": "Розбір чернеток виробничих рецептур: які готові до затвердження, а які мають зауваження."
+          }
+        },
+        {
+          "name": "GET /api/recipe-versions/{id}/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipe-versions/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipe-versions",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this версія рецептури."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`."
+          }
+        },
+        {
+          "name": "PUT /api/recipe-versions/{id}/",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipe-versions/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipe-versions",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this версія рецептури."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipe\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH /api/recipe-versions/{id}/",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipe-versions/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipe-versions",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this версія рецептури."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipe\": 1,\n  \"yield_g\": \"1.000\",\n  \"process\": \"\",\n  \"comment\": \"\",\n  \"lines\": [\n    {\n      \"qty\": \"1.000\",\n      \"type\": \"RAW\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/recipe-versions/{id}/",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipe-versions/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipe-versions",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this версія рецептури."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`."
+          }
+        },
+        {
+          "name": "POST /api/recipe-versions/{id}/approve/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipe-versions/:id/approve/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipe-versions",
+                ":id",
+                "approve"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this версія рецептури."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipe\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /api/recipe-versions/{id}/new-version/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipe-versions/:id/new-version/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipe-versions",
+                ":id",
+                "new-version"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this версія рецептури."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipe\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /api/recipe-versions/{id}/reject/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipe-versions/:id/reject/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipe-versions",
+                ":id",
+                "reject"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this версія рецептури."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipe\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /api/recipe-versions/{id}/submit/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipe-versions/:id/submit/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipe-versions",
+                ":id",
+                "submit"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this версія рецептури."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipe\": 1\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "recipes",
+      "item": [
+        {
+          "name": "GET /api/recipes/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "kind",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `PRODUCT` - Виріб\n* `SEMI` - Напівфабрикат"
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "scope",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `PRODUCTION` - Виробництво\n* `LAB` - Лабораторія"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A search term."
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `ACTIVE` - Активний\n* `SEASONAL` - Сезонний\n* `DISCONTINUED` - Знятий з виробництва\n* `ARCHIVED` - Архів\n* `IDEA` - Ідея\n* `DEVELOPMENT` - Розробка\n* `TESTING` - Тестування\n* `READY_FOR_APPROVAL` - Готово до затвердження\n* `APPROVED` - Затверджено\n* `REJECTED` - Відхилено"
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`."
+          }
+        },
+        {
+          "name": "POST /api/recipes/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes"
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"PRODUCT\",\n  \"name\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /api/recipes/costing/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/costing/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                "costing"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "kind",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "scope",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `PRODUCTION` - Виробництво\n* `LAB` - Лабораторія"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `ACTIVE` - Активний\n* `SEASONAL` - Сезонний\n* `DISCONTINUED` - Знятий з виробництва\n* `ARCHIVED` - Архів\n* `IDEA` - Ідея\n* `DEVELOPMENT` - Розробка\n* `TESTING` - Тестування\n* `READY_FOR_APPROVAL` - Готово до затвердження\n* `APPROVED` - Затверджено\n* `REJECTED` - Відхилено"
+                }
+              ]
+            },
+            "description": "Реєстр калькуляцій: собівартість і ціна виробів сторінки одним знімком (спільний кеш розрахунку НФ)."
+          }
+        },
+        {
+          "name": "GET /api/recipes/label-check-1c/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/label-check-1c/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                "label-check-1c"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "kind",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `PRODUCT` - Виріб\n* `SEMI` - Напівфабрикат"
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "scope",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `PRODUCTION` - Виробництво\n* `LAB` - Лабораторія"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A search term."
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `ACTIVE` - Активний\n* `SEASONAL` - Сезонний\n* `DISCONTINUED` - Знятий з виробництва\n* `ARCHIVED` - Архів\n* `IDEA` - Ідея\n* `DEVELOPMENT` - Розробка\n* `TESTING` - Тестування\n* `READY_FOR_APPROVAL` - Готово до затвердження\n* `APPROVED` - Затверджено\n* `REJECTED` - Відхилено"
+                }
+              ]
+            },
+            "description": "Перевірка етикеток за даними 1С без файлу: штрихкод, вага й термін придатності виробів у виробництві."
+          }
+        },
+        {
+          "name": "POST /api/recipes/label-check/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/label-check/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                "label-check"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "kind",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `PRODUCT` - Виріб\n* `SEMI` - Напівфабрикат"
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "scope",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `PRODUCTION` - Виробництво\n* `LAB` - Лабораторія"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A search term."
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `ACTIVE` - Активний\n* `SEASONAL` - Сезонний\n* `DISCONTINUED` - Знятий з виробництва\n* `ARCHIVED` - Архів\n* `IDEA` - Ідея\n* `DEVELOPMENT` - Розробка\n* `TESTING` - Тестування\n* `READY_FOR_APPROVAL` - Готово до затвердження\n* `APPROVED` - Затверджено\n* `REJECTED` - Відхилено"
+                }
+              ]
+            },
+            "description": "Перевірка файлу зі штрихкодами (xlsx/csv): штрихкод, назва, маса, склад і алергени проти рецептур.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /api/recipes/margin-risk/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/margin-risk/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                "margin-risk"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "kind",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `PRODUCT` - Виріб\n* `SEMI` - Напівфабрикат"
+                },
+                {
+                  "key": "level",
+                  "value": "",
+                  "disabled": true,
+                  "description": "LOSS | RISK | OK — лише вироби з таким станом"
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "pack",
+                  "value": "",
+                  "disabled": true,
+                  "description": "подорожчає й пакування"
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "price_type",
+                  "value": "",
+                  "disabled": true,
+                  "description": "тип ціни продажу з 1С; порожньо — основна ціна"
+                },
+                {
+                  "key": "raise_pct",
+                  "value": "",
+                  "disabled": true,
+                  "description": "на скільки % подорожчає сировина (типово 10)"
+                },
+                {
+                  "key": "scope",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `PRODUCTION` - Виробництво\n* `LAB` - Лабораторія"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `ACTIVE` - Активний\n* `SEASONAL` - Сезонний\n* `DISCONTINUED` - Знятий з виробництва\n* `ARCHIVED` - Архів\n* `IDEA` - Ідея\n* `DEVELOPMENT` - Розробка\n* `TESTING` - Тестування\n* `READY_FOR_APPROVAL` - Готово до затвердження\n* `APPROVED` - Затверджено\n* `REJECTED` - Відхилено"
+                }
+              ]
+            },
+            "description": "Маржа виробів і що з нею буде при подорожчанні сировини на N %: хто стане збитковим, запас кожного,\nмаржа й подорожчання за місяць з випуском з 1С (calc §29). Лише чинні вироби виробництва з ціною продажу."
+          }
+        },
+        {
+          "name": "GET /api/recipes/sale-price-types/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/sale-price-types/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                "sale-price-types"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "kind",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `PRODUCT` - Виріб\n* `SEMI` - Напівфабрикат"
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "scope",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `PRODUCTION` - Виробництво\n* `LAB` - Лабораторія"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A search term."
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `ACTIVE` - Активний\n* `SEASONAL` - Сезонний\n* `DISCONTINUED` - Знятий з виробництва\n* `ARCHIVED` - Архів\n* `IDEA` - Ідея\n* `DEVELOPMENT` - Розробка\n* `TESTING` - Тестування\n* `READY_FOR_APPROVAL` - Готово до затвердження\n* `APPROVED` - Затверджено\n* `REJECTED` - Відхилено"
+                }
+              ]
+            },
+            "description": "Типи цін продажу з 1С: скільки виробів має кожен і який основний (calc §28)."
+          }
+        },
+        {
+          "name": "GET /api/recipes/{id}/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`."
+          }
+        },
+        {
+          "name": "PUT /api/recipes/{id}/",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"PRODUCT\",\n  \"name\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH /api/recipes/{id}/",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"may_contain\": [\n    \"\"\n  ],\n  \"kind\": \"PRODUCT\",\n  \"scope\": \"PRODUCTION\",\n  \"status\": \"ACTIVE\",\n  \"name\": \"\",\n  \"code\": \"\",\n  \"piece_mass_g\": \"1.000\",\n  \"pcs_per_batch\": \"1.000\",\n  \"overhead_pct\": \"1.000\",\n  \"markup_pct\": \"1.000\",\n  \"actual_price\": \"1.000\",\n  \"storage\": \"\",\n  \"shelf_life_hours\": 1,\n  \"manual_cost_per_kg\": \"1.000\",\n  \"variant_group\": 1,\n  \"variant_label\": \"\",\n  \"origin\": \"\",\n  \"external_id\": \"\",\n  \"ean\": \"\",\n  \"brand\": \"\",\n  \"group_1c\": \"\",\n  \"normative_doc\": \"\",\n  \"onec_props\": \"\",\n  \"category\": 1,\n  \"source_recipe\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/recipes/{id}/",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ]
+            },
+            "description": "Для ViewSet: `export_specs = {\"list\": Spec(...)}` — ці дії приймають `?format=pdf|xlsx`."
+          }
+        },
+        {
+          "name": "GET /api/recipes/{id}/cost/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/cost/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id",
+                "cost"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "",
+                  "disabled": true,
+                  "description": "YYYY-MM-DD"
+                },
+                {
+                  "key": "version",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Собівартість, ціноутворення, харчова цінність і алергени поточної (або вказаної) версії."
+          }
+        },
+        {
+          "name": "GET /api/recipes/{id}/costing-card/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/costing-card/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id",
+                "costing-card"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ],
+              "query": [
+                {
+                  "key": "file",
+                  "value": "",
+                  "disabled": true,
+                  "description": "pdf (за замовчуванням) або xlsx"
+                },
+                {
+                  "key": "version",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Калькуляційна карта PDF (з цінами: право view.prices). Документ — завжди українською."
+          }
+        },
+        {
+          "name": "GET /api/recipes/{id}/instruction-pdf/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/instruction-pdf/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id",
+                "instruction-pdf"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ],
+              "query": [
+                {
+                  "key": "file",
+                  "value": "",
+                  "disabled": true,
+                  "description": "pdf (за замовчуванням) або xlsx"
+                }
+              ]
+            },
+            "description": "Технологічна інструкція PDF."
+          }
+        },
+        {
+          "name": "GET /api/recipes/{id}/instruction/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/instruction/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id",
+                "instruction"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ]
+            },
+            "description": "Технологічна інструкція: розділи (порожні заповнюються з рецептури). PUT — право recipe.edit."
+          }
+        },
+        {
+          "name": "PUT /api/recipes/{id}/instruction/",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/instruction/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id",
+                "instruction"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ]
+            },
+            "description": "Технологічна інструкція: розділи (порожні заповнюються з рецептури). PUT — право recipe.edit.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sections\": {}\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /api/recipes/{id}/label/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/label/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id",
+                "label"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ]
+            },
+            "description": "Етикетка: склад за спаданням маси, алергени, харчова цінність, маса, штрихкод, готовий текст."
+          }
+        },
+        {
+          "name": "GET /api/recipes/{id}/line-recipe-pdf/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/line-recipe-pdf/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id",
+                "line-recipe-pdf"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ],
+              "query": [
+                {
+                  "key": "file",
+                  "value": "",
+                  "disabled": true,
+                  "description": "pdf (за замовчуванням) або xlsx"
+                },
+                {
+                  "key": "pcs",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "target_kg",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Робоча рецептура PDF для друку на лінію."
+          }
+        },
+        {
+          "name": "GET /api/recipes/{id}/line-recipe/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/line-recipe/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id",
+                "line-recipe"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ],
+              "query": [
+                {
+                  "key": "pcs",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "target_kg",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Робоча рецептура для лінії на заміс (кг або шт): виріб і кожен НФ окремо, без цін."
+          }
+        },
+        {
+          "name": "GET /api/recipes/{id}/onec-production/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/onec-production/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id",
+                "onec-production"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ]
+            },
+            "description": "Виробництво виробу за даними 1С: норма й факт витрат складників за місяцями, брак з причинами,\nсобівартість 1С поруч із плановою (суми — лише ролям з `view.prices`)."
+          }
+        },
+        {
+          "name": "GET /api/recipes/{id}/output/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/output/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id",
+                "output"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Випуск виробу з 1С: середній за останні місяці й помісячно за рік."
+          }
+        },
+        {
+          "name": "GET /api/recipes/{id}/requirements/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/requirements/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id",
+                "requirements"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ],
+              "query": [
+                {
+                  "key": "batches",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Потреба в сировині на N замісів (НФ розкладено до сировини)."
+          }
+        },
+        {
+          "name": "GET /api/recipes/{id}/scale/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/scale/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id",
+                "scale"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ],
+              "query": [
+                {
+                  "key": "k",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "pcs",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "target_g",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Масштабування за коефіцієнтом, цільовою масою або кількістю штук (сама рецептура не змінюється)."
+          }
+        },
+        {
+          "name": "GET /api/recipes/{id}/signoff-card/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/signoff-card/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id",
+                "signoff-card"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ],
+              "query": [
+                {
+                  "key": "file",
+                  "value": "",
+                  "disabled": true,
+                  "description": "pdf (за замовчуванням) або xlsx"
+                },
+                {
+                  "key": "version",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Калькуляція «на підпис» PDF за зразком технолога: склад на 1 шт з цінами, розшифровка НФ, «Узгоджено»\n(право view.prices). Документ — завжди українською."
+          }
+        },
+        {
+          "name": "GET /api/recipes/{id}/tech-card-data/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/tech-card-data/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id",
+                "tech-card-data"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ]
+            },
+            "description": "Дані технологічної карти (№ рецептури, органолептика, норми, мікробіологія...). PUT — право recipe.edit."
+          }
+        },
+        {
+          "name": "PUT /api/recipes/{id}/tech-card-data/",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/tech-card-data/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id",
+                "tech-card-data"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ]
+            },
+            "description": "Дані технологічної карти (№ рецептури, органолептика, норми, мікробіологія...). PUT — право recipe.edit.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"\",\n  \"organoleptic\": {},\n  \"physchem\": \"\",\n  \"micro\": {},\n  \"toxic\": [\n    {\n      \"level\": \"\",\n      \"method\": \"\",\n      \"name\": \"\"\n    }\n  ],\n  \"mycotoxins\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /api/recipes/{id}/tech-card/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/tech-card/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id",
+                "tech-card"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ],
+              "query": [
+                {
+                  "key": "file",
+                  "value": "",
+                  "disabled": true,
+                  "description": "pdf (за замовчуванням) або xlsx"
+                },
+                {
+                  "key": "version",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Технологічна карта PDF без цін (доступна й майстру виробництва). Документ — завжди українською."
+          }
+        },
+        {
+          "name": "GET /api/recipes/{id}/used-in/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/:id/used-in/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                ":id",
+                "used-in"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this рецептура."
+                }
+              ]
+            },
+            "description": "Рецептури, версії яких містять цей НФ."
+          }
+        }
+      ]
+    },
+    {
+      "name": "scenarios",
+      "item": [
+        {
+          "name": "GET /api/scenarios/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/scenarios/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "scenarios"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "recipe",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A search term."
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `OPEN` - У роботі\n* `ACCEPTED` - Прийнято\n* `REJECTED` - Відхилено"
+                }
+              ]
+            },
+            "description": "Сценарії «що-якщо»: створення з рецептури, зміна норм і цін, порівняння з чинною версією."
+          }
+        },
+        {
+          "name": "POST /api/scenarios/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/scenarios/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "scenarios"
+              ]
+            },
+            "description": "Сценарії «що-якщо»: створення з рецептури, зміна норм і цін, порівняння з чинною версією.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipe\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /api/scenarios/{id}/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/scenarios/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "scenarios",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this проробка."
+                }
+              ]
+            },
+            "description": "Сценарії «що-якщо»: створення з рецептури, зміна норм і цін, порівняння з чинною версією."
+          }
+        },
+        {
+          "name": "PUT /api/scenarios/{id}/",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/scenarios/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "scenarios",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this проробка."
+                }
+              ]
+            },
+            "description": "Сценарії «що-якщо»: створення з рецептури, зміна норм і цін, порівняння з чинною версією.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"recipe\": 1,\n  \"yield_g\": \"1.000\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH /api/scenarios/{id}/",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/scenarios/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "scenarios",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this проробка."
+                }
+              ]
+            },
+            "description": "Сценарії «що-якщо»: створення з рецептури, зміна норм і цін, порівняння з чинною версією.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipe\": 1,\n  \"name\": \"\",\n  \"status\": \"OPEN\",\n  \"yield_g\": \"1.000\",\n  \"comment\": \"\",\n  \"lines\": [\n    {\n      \"qty\": \"1.000\",\n      \"type\": \"RAW\"\n    }\n  ],\n  \"planned_price\": \"1.000\",\n  \"target_margin_pct\": \"1.000\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/scenarios/{id}/",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/scenarios/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "scenarios",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this проробка."
+                }
+              ]
+            },
+            "description": "Сценарії «що-якщо»: створення з рецептури, зміна норм і цін, порівняння з чинною версією."
+          }
+        },
+        {
+          "name": "GET /api/scenarios/{id}/compare/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/scenarios/:id/compare/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "scenarios",
+                ":id",
+                "compare"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this проробка."
+                }
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Чинна рецептура й сценарій поруч: собівартість, харчова цінність, СР і рядки «було / стало»."
+          }
+        },
+        {
+          "name": "GET /api/scenarios/{id}/supplier-options/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/scenarios/:id/supplier-options/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "scenarios",
+                ":id",
+                "supplier-options"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this проробка."
+                }
+              ],
+              "query": [
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "recipe",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A search term."
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `OPEN` - У роботі\n* `ACCEPTED` - Прийнято\n* `REJECTED` - Відхилено"
+                }
+              ]
+            },
+            "description": "Сировина проробки з цінами постачальників: з кого можна брати замість ціни собівартості."
+          }
+        },
+        {
+          "name": "POST /api/scenarios/{id}/supplier/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/scenarios/:id/supplier/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "scenarios",
+                ":id",
+                "supplier"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this проробка."
+                }
+              ]
+            },
+            "description": "Сировину в проробці брати в іншого постачальника (за його останньою ціною); порожньо — як у собівартості.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ingredient\": 1\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "schema",
+      "item": [
+        {
+          "name": "GET /api/schema/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/schema/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "schema"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "lang",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "OpenApi3 schema for this API. Format can be selected via content negotiation.\n\n- YAML: application/vnd.oai.openapi\n- JSON: application/vnd.oai.openapi+json",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "trial-bakes",
+      "item": [
+        {
+          "name": "GET /api/trial-bakes/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/trial-bakes/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trial-bakes"
+              ],
+              "query": [
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "recipe",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A search term."
+                }
+              ]
+            },
+            "description": "Домішка для ModelViewSet: журнал аудиту створення/зміни та м'яке видалення замість справжнього."
+          }
+        },
+        {
+          "name": "POST /api/trial-bakes/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/trial-bakes/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trial-bakes"
+              ]
+            },
+            "description": "Домішка для ModelViewSet: журнал аудиту створення/зміни та м'яке видалення замість справжнього.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-01-01\",\n  \"recipe\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /api/trial-bakes/{id}/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/trial-bakes/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trial-bakes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this пробне випікання."
+                }
+              ]
+            },
+            "description": "Домішка для ModelViewSet: журнал аудиту створення/зміни та м'яке видалення замість справжнього."
+          }
+        },
+        {
+          "name": "PUT /api/trial-bakes/{id}/",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/trial-bakes/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trial-bakes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this пробне випікання."
+                }
+              ]
+            },
+            "description": "Домішка для ModelViewSet: журнал аудиту створення/зміни та м'яке видалення замість справжнього.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-01-01\",\n  \"recipe\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH /api/trial-bakes/{id}/",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/trial-bakes/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trial-bakes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this пробне випікання."
+                }
+              ]
+            },
+            "description": "Домішка для ModelViewSet: журнал аудиту створення/зміни та м'яке видалення замість справжнього.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-01-01\",\n  \"batch_g\": \"1.000\",\n  \"expected_yield_g\": \"1.000\",\n  \"actual_yield_g\": \"1.000\",\n  \"taste\": 1,\n  \"look\": 1,\n  \"texture\": 1,\n  \"aroma\": 1,\n  \"comments\": \"\",\n  \"decision\": \"\",\n  \"recipe\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/trial-bakes/{id}/",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/trial-bakes/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trial-bakes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this пробне випікання."
+                }
+              ]
+            },
+            "description": "Домішка для ModelViewSet: журнал аудиту створення/зміни та м'яке видалення замість справжнього."
+          }
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "item": [
+        {
+          "name": "GET /api/users/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "is_active",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "role",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `ADMIN` - Адміністратор\n* `HEAD_TECHNOLOGIST` - Головний технолог\n* `TECHNOLOGIST` - Технолог\n* `ECONOMIST` - Економіст\n* `PRODUCTION` - Майстер виробництва\n* `VIEWER` - Перегляд"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A search term."
+                }
+              ]
+            },
+            "description": "Керування користувачами (лише ADMIN): список, створення, дані й роль, деактивація, пароль, аватар.\n\nВидалення немає: працівника деактивують, і його ім'я лишається в журналі дій і документах."
+          }
+        },
+        {
+          "name": "POST /api/users/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            },
+            "description": "Керування користувачами (лише ADMIN): список, створення, дані й роль, деактивація, пароль, аватар.\n\nВидалення немає: працівника деактивують, і його ім'я лишається в журналі дій і документах.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"\",\n  \"username\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /api/users/{id}/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this користувач."
+                }
+              ]
+            },
+            "description": "Керування користувачами (лише ADMIN): список, створення, дані й роль, деактивація, пароль, аватар.\n\nВидалення немає: працівника деактивують, і його ім'я лишається в журналі дій і документах."
+          }
+        },
+        {
+          "name": "PATCH /api/users/{id}/",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this користувач."
+                }
+              ]
+            },
+            "description": "Керування користувачами (лише ADMIN): список, створення, дані й роль, деактивація, пароль, аватар.\n\nВидалення немає: працівника деактивують, і його ім'я лишається в журналі дій і документах.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"\",\n  \"last_name\": \"\",\n  \"first_name\": \"\",\n  \"patronymic\": \"\",\n  \"email\": \"\",\n  \"phone\": \"\",\n  \"position\": \"\",\n  \"language\": \"uk\",\n  \"theme\": \"system\",\n  \"email_notifications\": false,\n  \"role\": \"ADMIN\",\n  \"is_active\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /api/users/{id}/avatar/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/:id/avatar/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                ":id",
+                "avatar"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this користувач."
+                }
+              ]
+            },
+            "description": "Завантажити чи прибрати аватар користувача.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/users/{id}/avatar/",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/:id/avatar/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                ":id",
+                "avatar"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this користувач."
+                }
+              ]
+            },
+            "description": "Завантажити чи прибрати аватар користувача."
+          }
+        },
+        {
+          "name": "POST /api/users/{id}/password/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/:id/password/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                ":id",
+                "password"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this користувач."
+                }
+              ]
+            },
+            "description": "Задати користувачу новий пароль.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /api/users/{id}/totp-reset/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/:id/totp-reset/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                ":id",
+                "totp-reset"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this користувач."
+                }
+              ]
+            },
+            "description": "Скинути двофакторний вхід (працівник загубив телефон): далі вхід лише паролем, доки не ввімкне знову."
+          }
+        }
+      ]
+    },
+    {
+      "name": "writeoffs",
+      "item": [
+        {
+          "name": "GET /api/writeoffs/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/writeoffs/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "writeoffs"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "ordering",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Which field to use when ordering the results."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A page number within the paginated result set."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Number of results to return per page."
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "A search term."
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true,
+                  "description": "* `DRAFT` - Чернетка\n* `POSTED` - Проведено\n* `CANCELLED` - Скасовано"
+                }
+              ]
+            },
+            "description": "Акти списання на проробку: чернетка рахується автоматично, технолог проводить; файл для 1С і PDF."
+          }
+        },
+        {
+          "name": "POST /api/writeoffs/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/writeoffs/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "writeoffs"
+              ]
+            },
+            "description": "Акти списання на проробку: чернетка рахується автоматично, технолог проводить; файл для 1С і PDF.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batch_g\": \"1.000\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /api/writeoffs/{id}/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/writeoffs/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "writeoffs",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this акт списання на проробку."
+                }
+              ]
+            },
+            "description": "Акти списання на проробку: чернетка рахується автоматично, технолог проводить; файл для 1С і PDF."
+          }
+        },
+        {
+          "name": "PUT /api/writeoffs/{id}/",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/writeoffs/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "writeoffs",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this акт списання на проробку."
+                }
+              ]
+            },
+            "description": "Акти списання на проробку: чернетка рахується автоматично, технолог проводить; файл для 1С і PDF.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-01-01\",\n  \"purpose\": \"\",\n  \"comment\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH /api/writeoffs/{id}/",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/writeoffs/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "writeoffs",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this акт списання на проробку."
+                }
+              ]
+            },
+            "description": "Акти списання на проробку: чернетка рахується автоматично, технолог проводить; файл для 1С і PDF.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-01-01\",\n  \"purpose\": \"\",\n  \"comment\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/writeoffs/{id}/",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/writeoffs/:id/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "writeoffs",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this акт списання на проробку."
+                }
+              ]
+            },
+            "description": "Акти списання на проробку: чернетка рахується автоматично, технолог проводить; файл для 1С і PDF."
+          }
+        },
+        {
+          "name": "GET /api/writeoffs/{id}/act/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/writeoffs/:id/act/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "writeoffs",
+                ":id",
+                "act"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this акт списання на проробку."
+                }
+              ],
+              "query": [
+                {
+                  "key": "file",
+                  "value": "",
+                  "disabled": true,
+                  "description": "pdf (за замовчуванням) або xlsx"
+                }
+              ]
+            },
+            "description": "Акт списання PDF або (`?file=xlsx`) Excel; ціни — лише з правом view.prices."
+          }
+        },
+        {
+          "name": "POST /api/writeoffs/{id}/cancel/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/writeoffs/:id/cancel/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "writeoffs",
+                ":id",
+                "cancel"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this акт списання на проробку."
+                }
+              ]
+            },
+            "description": "Акти списання на проробку: чернетка рахується автоматично, технолог проводить; файл для 1С і PDF.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-01-01\",\n  \"purpose\": \"\",\n  \"comment\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /api/writeoffs/{id}/export-1c/",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/writeoffs/:id/export-1c/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "writeoffs",
+                ":id",
+                "export-1c"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this акт списання на проробку."
+                }
+              ]
+            },
+            "description": "Файл акта для завантаження в 1С (cakeerp-writeoff/1)."
+          }
+        },
+        {
+          "name": "POST /api/writeoffs/{id}/post/",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/writeoffs/:id/post/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "writeoffs",
+                ":id",
+                "post"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "A unique integer value identifying this акт списання на проробку."
+                }
+              ]
+            },
+            "description": "Акти списання на проробку: чернетка рахується автоматично, технолог проводить; файл для 1С і PDF.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-01-01\",\n  \"purpose\": \"\",\n  \"comment\": \"\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

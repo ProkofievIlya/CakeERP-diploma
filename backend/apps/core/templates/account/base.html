@@ -1,0 +1,51 @@
+{% load i18n %}{% get_current_language as LANG %}<!doctype html>
+<html lang="{{ LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>{% block title %}{% endblock %} · CakeERP</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --bg:#f6f3ef; --surface:#fff; --ink:#1f1915; --ink-2:#5f554c; --line:#dcd2c6; --accent:#c2410c;
+      --accent-hover:#a8380a; --danger:#b42318; --danger-soft:#fde7e4; --ok:#1d7a43; --ok-soft:#e4f4ea;
+      --ring:rgba(194,65,12,.22); }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#100d0b; --surface:#1a1613; --ink:#f3ece5; --ink-2:#b5aaa0; --line:#3a322b; --accent:#ea7a3f;
+        --accent-hover:#f08d58; --danger:#ff8a7a; --danger-soft:#3a1d18; --ok:#6fd49a; --ok-soft:#16301f; }
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; background:var(--bg);
+      color:var(--ink); font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { width:100%; max-width:420px; background:var(--surface); border:1px solid var(--line); border-radius:20px;
+      padding:32px; box-shadow:0 24px 64px -12px rgba(31,25,21,.18); }
+    .logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px; margin-bottom:20px; }
+    .logo span { width:32px; height:32px; border-radius:9px; background:var(--accent); color:#fff; display:grid;
+      place-items:center; font-size:16px; }
+    h1 { font-size:22px; margin:0 0 6px; }
+    p { color:var(--ink-2); margin:0 0 18px; }
+    label { display:block; font-weight:600; margin:14px 0 6px; }
+    input { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font:inherit;
+      background:var(--bg); color:var(--ink); }
+    input:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 4px var(--ring); }
+    .help { font-size:13px; color:var(--ink-2); margin-top:4px; }
+    .help ul { margin:4px 0 0; padding-left:18px; }
+    .errors { list-style:none; padding:10px 12px; margin:8px 0 0; border-radius:10px; background:var(--danger-soft);
+      color:var(--danger); font-size:14px; }
+    .ok { padding:12px 14px; border-radius:10px; background:var(--ok-soft); color:var(--ok); margin-bottom:18px; }
+    button, .button { display:inline-block; width:100%; margin-top:22px; padding:11px 16px; border:0; border-radius:10px;
+      background:var(--accent); color:#fff; font:inherit; font-weight:600; cursor:pointer; text-align:center;
+      text-decoration:none; }
+    button:hover, .button:hover { background:var(--accent-hover); }
+    .back { display:block; margin-top:18px; text-align:center; color:var(--ink-2); }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="logo"><span aria-hidden="true">C</span>CakeERP</div>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

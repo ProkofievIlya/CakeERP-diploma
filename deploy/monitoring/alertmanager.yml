@@ -1,0 +1,22 @@
+# Alertmanager для власного сервера (docker-compose.monitoring.yml, docs/MONITORING.md): листи про алерти з alerts.yml.
+# Це шаблон: alertmanager-start.sh підставляє __ЗМІННІ__ з .env (ті самі EMAIL_* , що для листів Django, і ALERT_EMAIL_TO)
+# і кладе пароль SMTP в окремий файл, щоб він не потрапив у конфігурацію.
+route:
+  receiver: email
+  group_by: [alertname]
+  group_wait: 30s
+  group_interval: 5m
+  # невирішений алерт нагадує про себе кожні 4 години
+  repeat_interval: 4h
+
+receivers:
+  - name: email
+    email_configs:
+      - to: "__ALERT_EMAIL_TO__"
+        from: "__ALERT_EMAIL_FROM__"
+        smarthost: "__EMAIL_HOST__:__EMAIL_PORT__"
+        auth_username: "__EMAIL_HOST_USER__"
+        auth_password_file: /tmp/smtp_password
+        send_resolved: true
+        headers:
+          Subject: '[CakeERP] {{ .Status | toUpper }}: {{ .CommonLabels.alertname }}'

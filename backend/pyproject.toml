@@ -1,0 +1,93 @@
+# Dependencies: Poetry (`poetry install`, poetry.lock) or pip with requirements*.txt (Docker, CI).
+# Both lists name the same pins: tests/test_platform.py checks that they do not drift apart.
+[project]
+name = "cakeerp"
+version = "0.1.0"
+description = "CakeERP — робоче місце технолога кондитерського виробництва"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "Django>=5.2,<5.3",
+    "djangorestframework==3.18.3",
+    "djangorestframework-simplejwt==5.5.1",
+    "django-filter==26.2",
+    "django-cors-headers==4.9.0",
+    "drf-spectacular==0.30.0",
+    "psycopg[binary]==3.3.9",
+    "celery==5.7.0",
+    "redis==8.2.0",
+    "reportlab==5.0.1",
+    "openpyxl==3.1.5",
+    "xlrd==2.0.2",
+    "defusedxml==0.7.1",
+    "gunicorn==23.0.0",
+    "channels==4.3.2",
+    "channels-redis==4.3.0",
+    "uvicorn[standard]==0.55.0",
+    "uvicorn-worker==0.4.0",
+    "cryptography==51.0.1",
+    "sentry-sdk==3.0.2",
+    "prometheus-client==0.26.0",
+    "segno==1.6.6",
+    "whitenoise==6.12.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "PyYAML==6.0.3",
+    "pytest-django==4.14.0",
+    "pytest-asyncio==1.5.0",
+    "daphne==4.2.3",
+    "pytest-cov==7.1.0",
+    "factory_boy==3.3.3",
+    "ruff==0.17.6",
+    "mypy==2.4.1",
+    "django-stubs==6.1.2",
+    "djangorestframework-stubs==3.18.2",
+    "types-openpyxl==3.1.5.20261204",
+    "pre-commit==4.3.0",
+    "django-debug-toolbar==8.0.0",
+    "django-silk==5.6.0",
+]
+
+[tool.poetry]
+package-mode = false  # an application, not a library: Poetry only manages its environment
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "SIM", "RUF", "PERF", "S"]
+ignore = ["RUF001", "RUF002", "RUF003", "RUF012", "S101", "S311", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106", "E501"]
+
+[tool.mypy]
+python_version = "3.13"
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+ignore_missing_imports = true
+# strict where possible: every function annotated, bodies type-checked
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_return_any = true
+strict_equality = true
+no_implicit_reexport = true
+exclude = ["migrations/", "tests/"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings"
+
+[tool.coverage.run]
+source = ["apps", "config"]
+omit = ["*/migrations/*", "config/wsgi.py", "config/asgi.py"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+skip_covered = true

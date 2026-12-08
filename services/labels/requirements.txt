@@ -1,0 +1,22 @@
+# Сервіс етикеток CakeERP (FastAPI). Рушій перевірки — пакет label_audit (колишня програма Labels).
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+pydantic==2.13.5
+pydantic-settings==2.16.4
+SQLAlchemy==2.1.10
+alembic==1.20.1
+psycopg[binary]==3.3.9
+PyJWT==2.15.0
+httpx==0.29.0
+python-multipart==0.0.32
+# рушій: зображення, PDF, Word, протокол PDF
+opencv-python-headless==5.1.0.95
+numpy==2.5.3
+Pillow==13.0.0
+pypdfium2==5.14.0
+python-docx==1.2.0
+reportlab==5.0.1
+defusedxml==0.7.1
+# PP-OCRv6 для етикеток латиницею (моделі ONNX усередині пакета, без завантаження з мережі)
+rapidocr==3.10.0
+onnxruntime==1.29.0

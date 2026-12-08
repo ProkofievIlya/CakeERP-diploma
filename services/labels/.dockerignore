@@ -1,0 +1,6 @@
+labels-data/
+**/__pycache__/
+.pytest_cache/
+.coverage
+*.sqlite3
+label_audit/translation_models/

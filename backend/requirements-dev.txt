@@ -1,0 +1,17 @@
+-r requirements.txt
+pytest==9.2.0
+PyYAML==6.0.3  # tests/test_schema.py (also a drf-spectacular dependency)
+pytest-django==4.14.0
+pytest-asyncio==1.5.0  # WebSocket consumer tests (tests/test_live.py)
+daphne==4.2.3  # channels.testing imports it (WebsocketCommunicator); the server itself runs uvicorn
+pytest-cov==7.1.0
+factory_boy==3.3.3
+ruff==0.17.6
+mypy==2.4.1
+django-stubs==6.1.2
+djangorestframework-stubs==3.18.2
+types-openpyxl==3.1.5.20261204
+pre-commit==4.3.0
+# developer tools, DEV_TOOLS=1 (config/settings.py)
+django-debug-toolbar==8.0.0
+django-silk==5.6.0

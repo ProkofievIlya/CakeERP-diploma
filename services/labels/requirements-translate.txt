@@ -1,0 +1,4 @@
+# Переклад макета українською (офлайн, моделі OPUS-MT / Argos): лише там, де є моделі (docs/LABELS.md).
+-r requirements.txt
+ctranslate2>=4.0,<5
+sentencepiece>=0.2.0

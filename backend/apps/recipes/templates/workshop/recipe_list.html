@@ -1,0 +1,40 @@
+{% extends "workshop/base.html" %}{% load i18n %}
+{% block title %}{% translate "Рецептури для цеху" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Рецептури для цеху" %}</h1>
+<p class="muted">{% translate "Робоча рецептура відкривається за чинною версією, без цін." %}</p>
+<form class="card no-print" method="get" style="display:flex; gap:10px; flex-wrap:wrap">
+  <input type="search" name="q" value="{{ q }}" placeholder="{% translate 'Назва або код' %}" aria-label="{% translate 'Пошук' %}" style="flex:1; min-width:200px">
+  <select name="kind" aria-label="{% translate 'Вид' %}">
+    <option value="">{% translate "Усі види" %}</option>
+    {% for value, label in kinds %}<option value="{{ value }}"{% if value == kind %} selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <button class="primary" type="submit">{% translate "Знайти" %}</button>
+</form>
+<div class="card">
+  {% if recipes %}
+  <table>
+    <thead><tr><th>{% translate "Найменування" %}</th><th>{% translate "Вид" %}</th><th>{% translate "Код" %}</th><th>{% translate "Чинна версія" %}</th></tr></thead>
+    <tbody>
+    {% for r in recipes %}
+      <tr>
+        <td><a href="{% url 'workshop:recipe' r.pk %}">{{ r.name }}</a></td>
+        <td>{{ r.get_kind_display }}</td>
+        <td>{{ r.code|default:"—" }}</td>
+        <td>{% if r.approved_no %}<span class="badge">№ {{ r.approved_no }}</span>{% else %}<span class="badge off">{% translate "немає" %}</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">{% translate "Нічого не знайдено." %}</p>
+  {% endif %}
+  {% if is_paginated %}
+  <nav class="pager no-print">
+    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}&q={{ q|urlencode }}&kind={{ kind|urlencode }}">← {% translate "Попередня" %}</a>{% endif %}
+    <span class="muted">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}&q={{ q|urlencode }}&kind={{ kind|urlencode }}">{% translate "Наступна" %} →</a>{% endif %}
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

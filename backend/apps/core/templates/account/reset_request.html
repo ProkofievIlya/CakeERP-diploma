@@ -1,0 +1,13 @@
+{% extends "account/base.html" %}{% load i18n %}
+{% block title %}{% translate "Відновлення пароля" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Відновлення пароля" %}</h1>
+<p>{% translate "Вкажіть пошту з вашого профілю: надішлемо посилання, за яким можна задати новий пароль." %}</p>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<ul class="errors" role="alert">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  {% include "account/_field.html" with field=form.email %}
+  <button type="submit">{% translate "Надіслати посилання" %}</button>
+</form>
+<a class="back" href="/">{% translate "Повернутися до входу" %}</a>
+{% endblock %}

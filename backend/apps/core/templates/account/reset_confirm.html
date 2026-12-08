@@ -1,0 +1,20 @@
+{% extends "account/base.html" %}{% load i18n %}
+{% block title %}{% translate "Новий пароль" %}{% endblock %}
+{% block content %}
+{% if validlink %}
+<h1>{% translate "Новий пароль" %}</h1>
+<p>{% translate "Обліковий запис" %}: <b>{{ form.user.get_username }}</b></p>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<ul class="errors" role="alert">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  {% include "account/_field.html" with field=form.new_password1 %}
+  {% include "account/_field.html" with field=form.new_password2 %}
+  <button type="submit">{% translate "Зберегти пароль" %}</button>
+</form>
+{% else %}
+<h1>{% translate "Посилання недійсне" %}</h1>
+<p>{% translate "Посилання вже використано або строк його дії минув. Запросіть новий лист." %}</p>
+<a class="button" href="{% url 'password_reset' %}">{% translate "Надіслати новий лист" %}</a>
+{% endif %}
+<a class="back" href="/">{% translate "Повернутися до входу" %}</a>
+{% endblock %}

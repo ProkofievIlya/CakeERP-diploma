@@ -1,0 +1,2 @@
+# Load testing (docs/LOAD-TESTING.md): installed separately, not part of the backend image
+locust==2.48.0

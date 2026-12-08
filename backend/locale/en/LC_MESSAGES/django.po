@@ -1,0 +1,2435 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: en\n"
+
+msgid "1С"
+msgstr "1C"
+
+msgid "1С недоступна: {e}"
+msgstr "1C is unavailable: {e}"
+
+msgid "CakeERP"
+msgstr "CakeERP"
+
+msgid "CakeERP · цех"
+msgstr "CakeERP · shop floor"
+
+msgid "CakeERP — адміністрування"
+msgstr "CakeERP administration"
+
+msgid "CakeERP: відновлення пароля"
+msgstr "CakeERP: password reset"
+
+msgid "CakeLab"
+msgstr "CakeLab"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "GUID в 1С"
+msgstr "1C GUID"
+
+msgid "GUID виробу в 1С"
+msgstr "Product GUID in 1C"
+
+msgid "GUID складника в 1С"
+msgstr "Component GUID in 1C"
+
+msgid "Google зараз недоступний. Спробуйте пізніше."
+msgstr "Google is unavailable right now. Please try again later."
+
+msgid "Google не підтвердив вхід. Спробуйте ще раз."
+msgstr "Google did not confirm the sign-in. Please try again."
+
+msgid "HTTP-сервіс 1С"
+msgstr "1C HTTP service"
+
+msgid "QR-код цієї сторінки"
+msgstr "QR code of this page"
+
+msgid "{PREFIX} (чернетка #{pk})"
+msgstr "{PREFIX} (draft #{pk})"
+
+msgid "{recipe}: проба {date:%d.%m.%Y}"
+msgstr "{recipe}: trial {date:%d.%m.%Y}"
+
+msgid "«{col}»: має бути від 0 до 100"
+msgstr "“{col}”: must be from 0 to 100"
+
+msgid "«{col}»: не число «{v}»"
+msgstr "“{col}”: not a number “{v}”"
+
+msgid "«{key}» має бути списком."
+msgstr "\"{key}\" must be a list."
+
+msgid "«{name}» містить саму себе"
+msgstr "“{name}” contains itself"
+
+msgid "«{name}» уже прив'язано до 1С."
+msgstr "“{name}” is already linked to 1C."
+
+msgid "«{name}»: від'ємна ціна продажу"
+msgstr "\"{name}\": negative sale price"
+
+msgid "«{name}»: невідома маса 1 шт"
+msgstr "“{name}”: unknown mass of 1 pc"
+
+msgid "«{name}»: невідома маса 1 шт напівфабрикату"
+msgstr "“{name}”: unknown mass of 1 piece of the semi-finished product"
+
+msgid "«{name}»: невідома маса одиниці"
+msgstr "“{name}”: unknown unit mass"
+
+msgid "«{semi}» не є напівфабрикатом."
+msgstr "\"{semi}\" is not a semi-finished good."
+
+msgid "Є"
+msgstr "Yes"
+
+msgid "Ідея"
+msgstr "Idea"
+
+msgid "Імпорт"
+msgstr "Import"
+
+msgid "Інформація"
+msgstr "Info"
+
+msgid "Інші постачальники"
+msgstr "Other suppliers"
+
+msgid "Автор"
+msgstr "Author"
+
+msgid "Адміністратор"
+msgstr "Administrator"
+
+msgid "Адреса найближчого проксі (TCP)"
+msgstr "Address of the nearest proxy (TCP)"
+
+msgid "Адреса, за якою рахуються обмеження спроб входу"
+msgstr "Address that sign-in attempt limits are counted by"
+
+msgid "Адресу HTTP-сервісу 1С не налаштовано (ONEC_URL)."
+msgstr "The 1C HTTP service address is not configured (ONEC_URL)."
+
+msgid "Акти списання на проробку"
+msgstr "Trial write-off acts"
+
+msgid "Активний"
+msgstr "Active"
+
+msgid "Активовано користувачів: %(n)d."
+msgstr "Users activated: %(n)d."
+
+msgid "Активувати вибраних"
+msgstr "Activate selected"
+
+msgid "Актуальних постачальників"
+msgstr "Current suppliers"
+
+msgid "Алергени"
+msgstr "Allergens"
+
+msgid "Алергени не підтверджено технологом: {names}."
+msgstr "Allergens are not verified by a technologist: {names}."
+
+msgid "Аналітика"
+msgstr "Analytics"
+
+msgid "Аналітична база недоступна. Решта програми працює, повторіть пізніше."
+msgstr "The analytics database is unavailable. The rest of the application works, try again later."
+
+msgid "Арахіс"
+msgstr "Peanuts"
+
+msgid "Архів"
+msgstr "Archive"
+
+msgid "Без ціни"
+msgstr "No price"
+
+msgid "Брак у виробництві"
+msgstr "Production defect"
+
+msgid "Брак, рядок {i}: {e}"
+msgstr "Defect, row {i}: {e}"
+
+msgid "Бракує"
+msgstr "Missing"
+
+msgid "Було"
+msgstr "Before"
+
+msgid "Білки, г"
+msgstr "Protein, g"
+
+msgid "Білки, г / 100 г"
+msgstr "Protein, g / 100 g"
+
+msgid "В акті немає рядків."
+msgstr "The act has no lines."
+
+msgid "Важливо"
+msgstr "Important"
+
+msgid "Важливі дати"
+msgstr "Important dates"
+
+msgid "Вартість була, ₴"
+msgstr "Cost before, ₴"
+
+msgid "Вартість стала, ₴"
+msgstr "Cost after, ₴"
+
+msgid "Введіть код із застосунку-автентифікатора."
+msgstr "Enter the code from the authenticator app."
+
+msgid "Версію не знайдено."
+msgstr "Version not found."
+
+msgid "Версію не можна надіслати на погодження."
+msgstr "The version cannot be sent for approval."
+
+msgid "Версія"
+msgstr "Version"
+
+msgid "Версія не чернетка: зміни — лише через нову версію."
+msgstr "The version is not a draft: changes only through a new version."
+
+msgid "Версії рецептури"
+msgstr "Recipe versions"
+
+msgid "Вивантаження в 1С"
+msgstr "Export to 1C"
+
+msgid "Вивантажити в CSV"
+msgstr "Export to CSV"
+
+msgid "Вивантажити можна лише проведений акт."
+msgstr "Only a posted act can be exported."
+
+msgid "Вид"
+msgstr "Kind"
+
+msgid "Вид не збігається: «{source}» — {a}, «{target}» — {b}."
+msgstr "Kinds differ: “{source}” is {a}, “{target}” is {b}."
+
+msgid "Видалено записів: %(n)d."
+msgstr "Records deleted: %(n)d."
+
+msgid "Видалені"
+msgstr "Deleted"
+
+msgid "Видалити можна лише чернетку."
+msgstr "Only a draft can be deleted."
+
+msgid "Видалити можна лише чернетку; проведений документ — скасувати."
+msgstr "Only a draft can be deleted; a posted document can be unposted."
+
+msgid "Вийти"
+msgstr "Sign out"
+
+msgid "Вимоги безпеки"
+msgstr "Safety requirements"
+
+msgid "Вимоги до сировини"
+msgstr "Raw material requirements"
+
+msgid "Випуск з 1С за місяцями"
+msgstr "Monthly output from 1C"
+
+msgid "Випуск за місяць"
+msgstr "Monthly output"
+
+msgid "Випуск за місяць, кг"
+msgstr "Monthly output, kg"
+
+msgid "Випуск, рядок {i}: {e}"
+msgstr "Output, row {i}: {e}"
+
+msgid "Виробництво"
+msgstr "Production"
+
+msgid "Виробнича рецептура не може містити лабораторний НФ «{semi}»."
+msgstr "A production recipe cannot contain the laboratory semi-finished good \"{semi}\"."
+
+msgid "Виріб"
+msgstr "Product"
+
+msgid "Виріб «{name}»: {e}"
+msgstr "Product “{name}”: {e}"
+
+msgid "Висота змінюється лише разом із діаметром."
+msgstr "The height changes only together with the diameter."
+
+msgid "Вихід має бути більшим за нуль."
+msgstr "Yield must be greater than zero."
+
+msgid "Вихід, г"
+msgstr "Yield, g"
+
+msgid "Вкажіть логін."
+msgstr "Enter a login."
+
+msgid "Вкажіть обидва діаметри: було й стане."
+msgstr "Specify both diameters: before and after."
+
+msgid "Вкажіть обидві висоти: було й стане."
+msgstr "Specify both heights: before and after."
+
+msgid "Вкажіть пошту з вашого профілю: надішлемо посилання, за яким можна задати новий пароль."
+msgstr "Enter the e-mail from your profile: we will send a link to set a new password."
+
+msgid "Вкажіть рецептуру або проробку."
+msgstr "Specify a recipe or a trial."
+
+msgid "Вкажіть сировину й постачальника разом."
+msgstr "Specify the ingredient and the supplier together."
+
+msgid "Внесок цін сировини"
+msgstr "Effect of raw material prices"
+
+msgid "Внутрішня помилка сервера. Спробуйте пізніше."
+msgstr "Internal server error. Please try again later."
+
+msgid "Вологість, %"
+msgstr "Moisture, %"
+
+msgid "Вплив за місяць, ₴"
+msgstr "Monthly impact, ₴"
+
+msgid "Вручну"
+msgstr "Manual"
+
+msgid "Вуглеводи, г"
+msgstr "Carbohydrates, g"
+
+msgid "Вуглеводи, г / 100 г"
+msgstr "Carbohydrates, g / 100 g"
+
+msgid "Вхід для цеху"
+msgstr "Shop floor sign-in"
+
+msgid "Вхід через Google не налаштовано."
+msgstr "Sign-in with Google is not configured."
+
+msgid "Відбір"
+msgstr "Filter"
+
+msgid "Відновити вибрані"
+msgstr "Restore selected"
+
+msgid "Відновлення пароля"
+msgstr "Password reset"
+
+msgid "Відновлено записів: %(n)d."
+msgstr "Records restored: %(n)d."
+
+msgid "Відхилено"
+msgstr "Rejected"
+
+msgid "Відходи — від 0 до 100 %."
+msgstr "Waste must be from 0 to 100 %."
+
+msgid "Вітаємо"
+msgstr "Hello"
+
+msgid "Головний технолог"
+msgstr "Chief technologist"
+
+msgid "Горіхи"
+msgstr "Tree nuts"
+
+msgid "Готова до затвердження"
+msgstr "Ready for approval"
+
+msgid "Готово до затвердження"
+msgstr "Ready for approval"
+
+msgid "Гірчиця"
+msgstr "Mustard"
+
+msgid "Дата"
+msgstr "Date"
+
+msgid "Двофакторний вхід уже ввімкнено. Щоб змінити телефон, спершу вимкніть його."
+msgstr "Two-factor sign-in is already on. To change the phone, turn it off first."
+
+msgid "Деактивовано користувачів: %(n)d."
+msgstr "Users deactivated: %(n)d."
+
+msgid "Деактивувати вибраних"
+msgstr "Deactivate selected"
+
+msgid "Декларація поживної цінності неповна: не заповнено насичені жири або сіль у сировині: {names}."
+msgstr "Nutrition declaration is incomplete: saturated fat or salt is missing in raw materials: {names}."
+
+msgid "Джерело"
+msgstr "Source"
+
+msgid "Динаміка закупівельної ціни"
+msgstr "Purchase price trend"
+
+msgid "Динаміка собівартості 1 кг"
+msgstr "Cost per kg trend"
+
+msgid "Днів"
+msgstr "Days"
+
+msgid "Довідники, рецептури й користувачі"
+msgstr "Reference data, recipes and users"
+
+msgid "Документ"
+msgstr "Document"
+
+msgid "Документ видалено."
+msgstr "The document has been deleted."
+
+msgid "Документ скасовано, провести його не можна."
+msgstr "The document is cancelled and cannot be posted."
+
+msgid "Доступ"
+msgstr "Access"
+
+msgid "Друк"
+msgstr "Print"
+
+msgid "Діоксид сірки та сульфіти"
+msgstr "Sulphur dioxide and sulphites"
+
+msgid "Дія"
+msgstr "Action"
+
+msgid "Економіст"
+msgstr "Economist"
+
+msgid "Енергетична цінність, ккал / 100 г"
+msgstr "Energy value, kcal / 100 g"
+
+msgid "Етикетка"
+msgstr "Label"
+
+msgid "Жир на СР, %"
+msgstr "Fat on dry matter, %"
+
+msgid "Жири, г"
+msgstr "Fat, g"
+
+msgid "Жири, г / 100 г"
+msgstr "Fat, g / 100 g"
+
+msgid "Жиру не може бути більше, ніж сухих речовин."
+msgstr "Fat cannot exceed dry matter."
+
+msgid "Журнал дій"
+msgstr "Activity log"
+
+msgid "Журнал обміну з 1С"
+msgstr "1C exchange log"
+
+msgid "З"
+msgstr "From"
+
+msgid "З помилками"
+msgstr "With errors"
+
+msgid "З ціною"
+msgstr "With a price"
+
+msgid "За одиницю"
+msgstr "Per unit"
+
+msgid "За розкладом"
+msgstr "Scheduled"
+
+msgid "Забагато запитів. Спробуйте за годину."
+msgstr "Too many requests. Please try again in an hour."
+
+msgid "Забагато запитів. Спробуйте пізніше."
+msgstr "Too many requests. Try again later."
+
+msgid "Забагато спроб входу. Спробуйте за хвилину."
+msgstr "Too many sign-in attempts. Try again in a minute."
+
+msgid "Завантаження з 1С"
+msgstr "Import from 1C"
+
+msgid "Заголовок X-Forwarded-For як є"
+msgstr "The X-Forwarded-For header as received"
+
+msgid "Закупівель"
+msgstr "Purchases"
+
+msgid "Закупівлі постачальника"
+msgstr "Supplier purchases"
+
+msgid "Залишок, рядок {i}: {e}"
+msgstr "Stock, row {i}: {e}"
+
+msgid "Замінена"
+msgstr "Superseded"
+
+msgid "Замінник, рядок {i}: {e}"
+msgstr "Substitute, row {i}: {e}"
+
+msgid "Заміс, кг"
+msgstr "Batch, kg"
+
+msgid "Замісу, г"
+msgstr "Batch, g"
+
+msgid "Запас до збитку, %"
+msgstr "Headroom to loss, %"
+
+msgid "Запис {id} не знайдено."
+msgstr "Record {id} not found."
+
+msgid "Заповнено"
+msgstr "Filled in"
+
+msgid "Затверджено"
+msgstr "Approved"
+
+msgid "Затвердив"
+msgstr "Approved by"
+
+msgid "Затвердити можна лише версію на погодженні."
+msgstr "Only a version pending approval can be approved."
+
+msgid "Зауваження"
+msgstr "Remarks"
+
+msgid "Зауважень"
+msgstr "Remarks"
+
+msgid "Зберегти пароль"
+msgstr "Save password"
+
+msgid "Зберігання й транспортування"
+msgstr "Storage and transportation"
+
+msgid "Збиток уже зараз"
+msgstr "Loss already"
+
+msgid "Звідки"
+msgstr "Origin"
+
+msgid "Злаки з глютеном"
+msgstr "Cereals containing gluten"
+
+msgid "Зміна 1 кг, ₴"
+msgstr "Change per kg, ₴"
+
+msgid "Зміна витрат за місяць, ₴"
+msgstr "Monthly cost change, ₴"
+
+msgid "Зміна, %"
+msgstr "Change, %"
+
+msgid "Зміна, ₴"
+msgstr "Change, ₴"
+
+msgid "Змінено"
+msgstr "Changed"
+
+msgid "Змінено карток: %(n)d."
+msgstr "Cards changed: %(n)d."
+
+msgid "Зміни закупівельних цін"
+msgstr "Purchase price changes"
+
+msgid "Зміни планової собівартості, за 1 кг"
+msgstr "Planned cost changes, per kg"
+
+msgid "Зміни цін і собівартості"
+msgstr "Price and cost changes"
+
+msgid "Знайти"
+msgstr "Search"
+
+msgid "Значення має бути від 0 до 100 %."
+msgstr "The value must be between 0 and 100 %."
+
+msgid "Знижень"
+msgstr "Decreases"
+
+msgid "Знятий з виробництва"
+msgstr "Discontinued"
+
+msgid "Зображення завелике за розміром у пікселях."
+msgstr "The image has too many pixels."
+
+msgid "Зіставлення з 1С"
+msgstr "Matching with 1C"
+
+msgid "Його ціна, ₴"
+msgstr "Its price, ₴"
+
+msgid "Калькуляція"
+msgstr "Costing"
+
+msgid "Калькуляції"
+msgstr "Costings"
+
+msgid "Категорія"
+msgstr "Category"
+
+msgid "Код"
+msgstr "Code"
+
+msgid "Код 1С"
+msgstr "1C code"
+
+msgid "Код не підходить або вже використаний. Введіть свіжий код."
+msgstr "The code is wrong or already used. Enter a fresh code."
+
+msgid "Код не підходить. Перевірте час на телефоні й введіть свіжий код."
+msgstr "The code is wrong. Check the time on the phone and enter a fresh code."
+
+msgid "Коли"
+msgstr "When"
+
+msgid "Коливання, %"
+msgstr "Variation, %"
+
+msgid "Коментар"
+msgstr "Comment"
+
+msgid "Контроль виробництва"
+msgstr "Production control"
+
+msgid "Контур"
+msgstr "Scope"
+
+msgid "Користувача з поштою {email} немає. Попросіть адміністратора вказати її у вашому профілі."
+msgstr "There is no user with the e-mail {email}. Ask an administrator to add it to your profile."
+
+msgid "Користувачі"
+msgstr "Users"
+
+msgid "Користувачі й журнал дій"
+msgstr "Users and audit log"
+
+msgid "Кунжут"
+msgstr "Sesame"
+
+msgid "Кількість"
+msgstr "Quantity"
+
+msgid "Кількість в упаковці має бути більшою за нуль."
+msgstr "The quantity in a pack must be greater than zero."
+
+msgid "Кількість має бути більшою за нуль."
+msgstr "Quantity must be greater than zero."
+
+msgid "Кінець"
+msgstr "End"
+
+msgid "Лабораторія"
+msgstr "Laboratory"
+
+msgid "Лишиться прибутковим"
+msgstr "Stays profitable"
+
+msgid "Логін"
+msgstr "Username"
+
+msgid "Логін і пароль ті самі, що й у CakeERP."
+msgstr "Same username and password as in CakeERP."
+
+msgid "Люпин"
+msgstr "Lupin"
+
+msgid "М'яко видалити вибрані"
+msgstr "Soft-delete selected"
+
+msgid "Майстер виробництва"
+msgstr "Production supervisor"
+
+msgid "Максимальна, ₴"
+msgstr "Maximum, ₴"
+
+msgid "Маржа за місяць, ₴"
+msgstr "Margin per month, ₴"
+
+msgid "Маржа й подорожчання сировини"
+msgstr "Margin and raw material price rise"
+
+msgid "Маржа після, %"
+msgstr "Margin after, %"
+
+msgid "Маржа, %"
+msgstr "Margin, %"
+
+msgid "Маса 1 шт, г"
+msgstr "Piece mass, g"
+
+msgid "Маса заміса має бути більшою за нуль."
+msgstr "Batch mass must be greater than zero."
+
+msgid "Має бути більшим за нуль."
+msgstr "Must be greater than zero."
+
+msgid "Мережі проксі, чиї адреси пропускаються"
+msgstr "Proxy networks whose addresses are skipped"
+
+msgid "Мета"
+msgstr "Purpose"
+
+msgid "Можливо, посилання застаріло або рецептуру прибрали з виробництва."
+msgstr "The link may be outdated, or the recipe was taken out of production."
+
+msgid "Молоко (лактоза)"
+msgstr "Milk (lactose)"
+
+msgid "Молюски"
+msgstr "Molluscs"
+
+msgid "Мінімальна, ₴"
+msgstr "Minimum, ₴"
+
+msgid "Місяць"
+msgstr "Month"
+
+msgid "На 1 кг виробу"
+msgstr "Per kg of product"
+
+msgid "На головну"
+msgstr "Go to the home page"
+
+msgid "На кінець, ₴"
+msgstr "At the end, ₴"
+
+msgid "На погодження надсилається лише чернетка."
+msgstr "Only a draft can be sent for approval."
+
+msgid "На погодженні"
+msgstr "Pending approval"
+
+msgid "На початок, ₴"
+msgstr "At the start, ₴"
+
+msgid "Надходження {number}, рядок {j}: {e}"
+msgstr "Receipt {number}, line {j}: {e}"
+
+msgid "Надходження, документ {i}: {e}"
+msgstr "Receipts, document {i}: {e}"
+
+msgid "Надійність постачальників"
+msgstr "Supplier reliability"
+
+msgid "Надіслано з 1С"
+msgstr "Sent by 1C"
+
+msgid "Надіслати новий лист"
+msgstr "Send a new e-mail"
+
+msgid "Надіслати посилання"
+msgstr "Send the link"
+
+msgid "Назва або код"
+msgstr "Name or code"
+
+msgid "Назву для етикетки не задано: {names}. Взято назву з 1С без тари й фасування — перевірте й задайте її в картці сировини або через Excel «Харчова цінність»."
+msgstr "No label name set: {names}. The 1C name without packing is used — check it and set it in the ingredient card or via the “Nutrition facts” Excel."
+
+msgid "Найближче в 1С"
+msgstr "Closest in 1C"
+
+msgid "Найбільше підвищення, %"
+msgstr "Largest increase, %"
+
+msgid "Найдешевший"
+msgstr "Cheapest"
+
+msgid "Найменування"
+msgstr "Name"
+
+msgid "Найменування з файлу технолога"
+msgstr "Name in the technologist's file"
+
+msgid "Напрям"
+msgstr "Direction"
+
+msgid "Напівфабрикат"
+msgstr "Semi-finished good"
+
+msgid "Напівфабрикат входить у виробничі рецептури, його не можна перевести в лабораторію."
+msgstr "The semi-finished good is used in production recipes and cannot be moved to the laboratory."
+
+msgid "Напівфабрикат входить у рецептури: {names}. Спершу приберіть його звідти."
+msgstr "The semi-finished product is used in recipes: {names}. Remove it from them first."
+
+msgid "Насичених жирів не може бути більше, ніж жирів."
+msgstr "Saturated fat cannot exceed fat."
+
+msgid "Наступна"
+msgstr "Next"
+
+msgid "Не вдалося прочитати xlsx або xls: {e}"
+msgstr "Could not read the xlsx or xls: {e}"
+
+msgid "Не вдалося прочитати xlsx: {e}"
+msgstr "Could not read the xlsx: {e}"
+
+msgid "Не вдалося прочитати зображення."
+msgstr "Could not read the image."
+
+msgid "Не заповнено"
+msgstr "Not filled in"
+
+msgid "Не знайдено."
+msgstr "Not found."
+
+msgid "Не можна деактивувати себе чи зняти з себе роль адміністратора."
+msgstr "You cannot deactivate yourself or remove your own administrator role."
+
+msgid "Не можна деактивувати себе."
+msgstr "You cannot deactivate yourself."
+
+msgid "Не пояснено цінами, ₴"
+msgstr "Not explained by prices, ₴"
+
+msgid "Невідомий формат файлу: очікується «format»: «{FORMAT}» (див. docs/1C.md)."
+msgstr "Unknown file format: expected \"format\": \"{FORMAT}\" (see docs/1C.md)."
+
+msgid "Невідомо"
+msgstr "Unknown"
+
+msgid "Невідомі алергени: {bad}"
+msgstr "Unknown allergens: {bad}"
+
+msgid "Невірний логін або пароль."
+msgstr "Incorrect username or password."
+
+msgid "Невірний токен обміну з 1С."
+msgstr "Invalid 1C exchange token."
+
+msgid "Немає"
+msgstr "No"
+
+msgid "Немає даних"
+msgstr "No data"
+
+msgid "Немає прав змінювати накладні, націнку та ціну продажу."
+msgstr "No permission to change overheads, markup and sale price."
+
+msgid "Неповна собівартість:"
+msgstr "Incomplete cost:"
+
+msgid "Неправильна контрольна цифра штрихкоду {ean}."
+msgstr "Wrong check digit of barcode {ean}."
+
+msgid "Новий пароль"
+msgstr "New password"
+
+msgid "Новий пароль збережено. Увійдіть з ним у CakeERP."
+msgstr "The new password is saved. Sign in to CakeERP with it."
+
+msgid "Новий пароль має відрізнятися від поточного."
+msgstr "The new password must differ from the current one."
+
+msgid "Новий пароль ще раз"
+msgstr "New password again"
+
+msgid "Нові версії"
+msgstr "New versions"
+
+msgid "Номер"
+msgstr "Number"
+
+msgid "Номер запису"
+msgstr "Record number"
+
+msgid "Норматив, рядок {i}: {e}"
+msgstr "Norm, row {i}: {e}"
+
+msgid "Ні"
+msgstr "No"
+
+msgid "Нічого не знайдено."
+msgstr "Nothing found."
+
+msgid "Оберіть заповнений файл xlsx."
+msgstr "Choose the filled-in xlsx file."
+
+msgid "Оберіть зображення."
+msgstr "Choose an image."
+
+msgid "Оберіть напівфабрикат."
+msgstr "Choose a semi-finished product."
+
+msgid "Оберіть постачальника."
+msgstr "Choose a supplier."
+
+msgid "Оберіть сировину або упаковку."
+msgstr "Choose a raw material or packaging."
+
+msgid "Оберіть файл xlsx або xls."
+msgstr "Choose an xlsx or xls file."
+
+msgid "Оберіть файл xlsx."
+msgstr "Choose an xlsx file."
+
+msgid "Оберіть файл вивантаження з 1С."
+msgstr "Choose a 1C export file."
+
+msgid "Оберіть файл зі штрихкодами (xlsx або csv)."
+msgstr "Choose the barcode file (xlsx or csv)."
+
+msgid "Оберіть інший запис: не можна прив'язати запис до самого себе."
+msgstr "Choose another record: a record cannot be linked to itself."
+
+msgid "Обліковий запис"
+msgstr "Account"
+
+msgid "Облікові дані для автентифікації не надано."
+msgstr "Authentication credentials were not provided."
+
+msgid "Обмін з 1С"
+msgstr "1C exchange"
+
+msgid "Обов'язковий параметр."
+msgstr "Required parameter."
+
+msgid "Од."
+msgstr "Unit"
+
+msgid "Одиниця"
+msgstr "Unit"
+
+msgid "Одиниця в документі"
+msgstr "Unit in the document"
+
+msgid "Особисті дані"
+msgstr "Personal info"
+
+msgid "Остання дата"
+msgstr "Last date"
+
+msgid "Остання закупівля"
+msgstr "Last purchase"
+
+msgid "Остання ціна, ₴"
+msgstr "Last price, ₴"
+
+msgid "Останній вхід"
+msgstr "Last sign-in"
+
+msgid "Оцінка від 1 до 5."
+msgstr "Rating from 1 to 5."
+
+msgid "Очікується pdf або xlsx."
+msgstr "Expected pdf or xlsx."
+
+msgid "Очікується дата РРРР-ММ-ДД."
+msgstr "Expected a date YYYY-MM-DD."
+
+msgid "Очікується ціле число."
+msgstr "Expected an integer."
+
+msgid "Очікується число."
+msgstr "Expected a number."
+
+msgid "ПІБ"
+msgstr "Full name"
+
+msgid "Пакування й маркування"
+msgstr "Packaging and labelling"
+
+msgid "Пароль змінено"
+msgstr "Password changed"
+
+msgid "Партія й шматок"
+msgstr "Batch and piece"
+
+msgid "Перевірка"
+msgstr "Check"
+
+msgid "Перевірка одиниці"
+msgstr "Unit check"
+
+msgid "Перевірте пошту"
+msgstr "Check your e-mail"
+
+msgid "Перегляд"
+msgstr "View"
+
+msgid "Перерахувати"
+msgstr "Recalculate"
+
+msgid "Перша дата"
+msgstr "First date"
+
+msgid "Перша ціна, ₴"
+msgstr "First price, ₴"
+
+msgid "Період не більше трьох років."
+msgstr "The period is at most three years."
+
+msgid "По"
+msgstr "To"
+
+msgid "Повернути можна лише версію на погодженні."
+msgstr "Only a version pending approval can be sent back."
+
+msgid "Повернутися до входу"
+msgstr "Back to sign-in"
+
+msgid "Повна"
+msgstr "Complete"
+
+msgid "Повна собівартість, ₴"
+msgstr "Full cost, ₴"
+
+msgid "Подорожчання за місяць, ₴"
+msgstr "Price rise per month, ₴"
+
+msgid "Подорожчання, %"
+msgstr "Price rise, %"
+
+msgid "Позначити «потребує перевірки»"
+msgstr "Mark as “needs review”"
+
+msgid "Позначити перевіреними"
+msgstr "Mark as reviewed"
+
+msgid "Показник"
+msgstr "Indicator"
+
+msgid "Показники якості"
+msgstr "Quality indicators"
+
+msgid "Помилка"
+msgstr "Error"
+
+msgid "Помилка сервера"
+msgstr "Server error"
+
+msgid "Помилок"
+msgstr "Errors"
+
+msgid "Попередження"
+msgstr "Warning"
+
+msgid "Попередня"
+msgstr "Previous"
+
+msgid "Порівняння постачальників"
+msgstr "Supplier comparison"
+
+msgid "Посада"
+msgstr "Position"
+
+msgid "Посилання вже використано або строк його дії минув. Запросіть новий лист."
+msgstr "The link has already been used or has expired. Request a new e-mail."
+
+msgid "Посилання діє 3 дні й лише один раз. Листа немає за кілька хвилин — перевірте «Спам» або зверніться до адміністратора."
+msgstr "The link works for 3 days and only once. No e-mail within a few minutes? Check the spam folder or contact an administrator."
+
+msgid "Посилання діє 3 дні й лише один раз. Якщо ви не просили відновлення, просто проігноруйте лист: пароль не зміниться."
+msgstr "The link works for 3 days and only once. If you did not ask for a reset, just ignore this e-mail: your password will not change."
+
+msgid "Посилання недійсне"
+msgstr "The link is not valid"
+
+msgid "Постачальник"
+msgstr "Supplier"
+
+msgid "Постачальники й останні ціни"
+msgstr "Suppliers and last prices"
+
+msgid "Поточний пароль введено неправильно."
+msgstr "The current password is incorrect."
+
+msgid "Потреба за місяць"
+msgstr "Monthly need"
+
+msgid "Потрібно на заміс, кг"
+msgstr "Needed for the batch, kg"
+
+msgid "Початок"
+msgstr "Start"
+
+msgid "Початок періоду пізніше за кінець."
+msgstr "The period start is after its end."
+
+msgid "Пошта"
+msgstr "E-mail"
+
+msgid "Пошту {email} вказано в кількох користувачів. Зверніться до адміністратора."
+msgstr "The e-mail {email} belongs to several users. Contact an administrator."
+
+msgid "Пошту в обліковому записі Google не підтверджено."
+msgstr "The e-mail of this Google account is not verified."
+
+msgid "Пошук"
+msgstr "Search"
+
+msgid "Прибуткова накладна"
+msgstr "Goods receipt"
+
+msgid "Прив'язувати можна лише виробничі рецептури."
+msgstr "Only production recipes can be linked."
+
+msgid "Прив'язувати можна лише до запису з 1С."
+msgstr "You can link only to a record from 1C."
+
+msgid "Прийнято"
+msgstr "Accepted"
+
+msgid "Прийом пакетів з 1С вимкнено: не задано ONEC_PUSH_TOKEN."
+msgstr "Receiving packages from 1C is off: ONEC_PUSH_TOKEN is not set."
+
+msgid "Причина"
+msgstr "Reason"
+
+msgid "Проведений або скасований документ змінювати не можна."
+msgstr "A posted or cancelled document cannot be changed."
+
+msgid "Проведено"
+msgstr "Posted"
+
+msgid "Продукція з нормативом, рядок {i}: {e}"
+msgstr "Product with a norm, row {i}: {e}"
+
+msgid "Проробка"
+msgstr "Trial"
+
+msgid "Проробка: було / стало"
+msgstr "Trial: before / after"
+
+msgid "Проробки"
+msgstr "Trials"
+
+msgid "Профіль"
+msgstr "Profile"
+
+msgid "Підвищень"
+msgstr "Increases"
+
+msgid "Підняли ціну"
+msgstr "Raised the price"
+
+msgid "Підсумки"
+msgstr "Totals"
+
+msgid "Підсумок"
+msgstr "Summary"
+
+msgid "Підходять лише JPEG, PNG, WebP або GIF."
+msgstr "Only JPEG, PNG, WebP or GIF images are accepted."
+
+msgid "Ракоподібні"
+msgstr "Crustaceans"
+
+msgid "Рецептура"
+msgstr "Recipe"
+
+msgid "Рецептура не може містити саму себе."
+msgstr "A recipe cannot contain itself."
+
+msgid "Рецептури"
+msgstr "Recipes"
+
+msgid "Рецептури для цеху"
+msgstr "Recipes for the shop floor"
+
+msgid "Рецептуру не знайдено."
+msgstr "Recipe not found."
+
+msgid "Риба"
+msgstr "Fish"
+
+msgid "Робоча рецептура відкривається за чинною версією, без цін."
+msgstr "The working recipe opens from the approved version, without prices."
+
+msgid "Розділ"
+msgstr "Section"
+
+msgid "Розрахунок"
+msgstr "Calculation"
+
+msgid "Розробка"
+msgstr "Development"
+
+msgid "Роль"
+msgstr "Role"
+
+msgid "Рядок {n}: {e}"
+msgstr "Row {n}: {e}"
+
+msgid "Рядок сировини або упаковки має посилатися на позицію номенклатури."
+msgstr "A raw material or packaging line must refer to an item."
+
+msgid "Рядок-напівфабрикат має посилатися лише на напівфабрикат."
+msgstr "A semi-finished line may refer only to a semi-finished good."
+
+msgid "Різниця, %"
+msgstr "Difference, %"
+
+msgid "СР, %"
+msgstr "Dry matter, %"
+
+msgid "Світла"
+msgstr "Light"
+
+msgid "Сеанс завершено: увійдіть знову."
+msgstr "Session ended: please sign in again."
+
+msgid "Сезонний"
+msgstr "Seasonal"
+
+msgid "Селера"
+msgstr "Celery"
+
+msgid "Середня зміна, %"
+msgstr "Average change, %"
+
+msgid "Середня ціна, ₴"
+msgstr "Average price, ₴"
+
+msgid "Сировина"
+msgstr "Raw material"
+
+msgid "Сировина і пакування"
+msgstr "Ingredients and packaging"
+
+msgid "Сировина, ₴"
+msgstr "Raw materials, ₴"
+
+msgid "Сировини"
+msgstr "Raw materials"
+
+msgid "Скануйте, щоб відкрити чинну версію"
+msgstr "Scan to open the approved version"
+
+msgid "Скасовано"
+msgstr "Cancelled"
+
+msgid "Склад"
+msgstr "Composition"
+
+msgid "Склад не задано."
+msgstr "No ingredients yet."
+
+msgid "Складник"
+msgstr "Ingredient"
+
+msgid "Службове"
+msgstr "System"
+
+msgid "Собівартість 1 кг, ₴"
+msgstr "Cost per kg, ₴"
+
+msgid "Собівартість 1С, рядок {i}: {e}"
+msgstr "1C cost, row {i}: {e}"
+
+msgid "Собівартість за 1 кг, ₴"
+msgstr "Cost per 1 kg, ₴"
+
+msgid "Собівартість не розраховано"
+msgstr "Cost not calculated"
+
+msgid "Собівартість: %(cost)s ₴ за 1 кг, вихід %(y)s г"
+msgstr "Cost: %(cost)s ₴ per 1 kg, yield %(y)s g"
+
+msgid "Соя"
+msgstr "Soy"
+
+msgid "Спершу відскануйте QR-код у застосунку-автентифікаторі."
+msgstr "Scan the QR code in the authenticator app first."
+
+msgid "Списання"
+msgstr "Write-off"
+
+msgid "Стало"
+msgstr "After"
+
+msgid "Стан"
+msgstr "State"
+
+msgid "Стане збитковим"
+msgstr "Will make a loss"
+
+msgid "Статус"
+msgstr "Status"
+
+msgid "Статус версії"
+msgstr "Version status"
+
+msgid "Статус не підходить для цього контуру."
+msgstr "The status does not fit this scope."
+
+msgid "Створено"
+msgstr "Created"
+
+msgid "Сторінку не знайдено"
+msgstr "Page not found"
+
+msgid "Сфера застосування"
+msgstr "Scope"
+
+msgid "Сформовано"
+msgstr "Generated"
+
+msgid "ТМЦ {item_guid} не завантажено"
+msgstr "Item {item_guid} is not imported"
+
+msgid "ТМЦ, рядок {i}: {e}"
+msgstr "Items, line {i}: {e}"
+
+msgid "ТМЦ, рядок {i}: невідома одиниця «{unit}», прийнято як шт — перевірте картку «{name}»"
+msgstr "Item, row {i}: unknown unit “{unit}”, taken as pcs — check the card “{name}”"
+
+msgid "ТМЦ, рядок {i}: штрихкод «{ean}» не з цифр, пропущено («{name}»)"
+msgstr "Item, row {i}: barcode “{ean}” is not digits, skipped (“{name}”)"
+
+msgid "Та, що вказана у вашому профілі CakeERP."
+msgstr "The one in your CakeERP profile."
+
+msgid "Так"
+msgstr "Yes"
+
+msgid "Такий логін уже зайнятий."
+msgstr "This login is already taken."
+
+msgid "Телефон"
+msgstr "Phone"
+
+msgid "Телефон: цифри, пробіли, дужки, дефіс і «+» на початку, 7–20 символів."
+msgstr "Phone: digits, spaces, brackets, hyphens and a leading \"+\", 7–20 characters."
+
+msgid "Темна"
+msgstr "Dark"
+
+msgid "Термін придатності, год"
+msgstr "Shelf life, h"
+
+msgid "Тестування"
+msgstr "Testing"
+
+msgid "Технолог"
+msgstr "Technologist"
+
+msgid "Технологічний процес"
+msgstr "Technological process"
+
+msgid "Тип ціни"
+msgstr "Price type"
+
+msgid "Тип ціни в 1С"
+msgstr "Price type in 1C"
+
+msgid "Типова ціна, ₴"
+msgstr "Typical price, ₴"
+
+msgid "У кг"
+msgstr "In kg"
+
+msgid "У першому рядку немає колонки «ID»: завантажте шаблон із програми."
+msgstr "The first row has no “ID” column: download the template from the app."
+
+msgid "У постачальника «{name}» немає цін на цю сировину за рік."
+msgstr "Supplier “{name}” has no prices for this ingredient for a year."
+
+msgid "У рецептурах"
+msgstr "In recipes"
+
+msgid "У рецептури не задано масу 1 шт."
+msgstr "The recipe has no piece mass."
+
+msgid "У рецептури немає складу або виходу: списувати нічого."
+msgstr "The recipe has no composition or yield: nothing to write off."
+
+msgid "У рецептури ще немає чинної версії: технолог має її затвердити."
+msgstr "The recipe has no approved version yet: a technologist has to approve one."
+
+msgid "У рецептурі немає сировини: склад не складено."
+msgstr "The recipe has no raw materials: no composition."
+
+msgid "У роботі"
+msgstr "In progress"
+
+msgid "У системі має лишитися хоча б один активний адміністратор."
+msgstr "At least one active administrator must remain."
+
+msgid "У файлі більше {n} рядків."
+msgstr "The file has more than {n} rows."
+
+msgid "У файлі не знайдено колонки зі штрихкодами (8–14 цифр)."
+msgstr "No barcode column (8–14 digits) found in the file."
+
+msgid "Увійти"
+msgstr "Sign in"
+
+msgid "Увімкнено двофакторний вхід: увійдіть логіном, паролем і кодом із застосунку-автентифікатора."
+msgstr "Two-factor sign-in is on: sign in with the username, password and the code from the authenticator app."
+
+msgid "Умови зберігання"
+msgstr "Storage conditions"
+
+msgid "Упаковка"
+msgstr "Packaging"
+
+msgid "Упаковка та витратні матеріали"
+msgstr "Packaging and consumables"
+
+msgid "Упаковка, ₴"
+msgstr "Packaging, ₴"
+
+msgid "Успішно"
+msgstr "Success"
+
+msgid "Усі"
+msgstr "All"
+
+msgid "Усі види"
+msgstr "All kinds"
+
+msgid "Усі рецептури"
+msgstr "All recipes"
+
+msgid "Файл"
+msgstr "File"
+
+msgid "Файл більший за {MAX_BYTES} МБ."
+msgstr "The file is larger than {MAX_BYTES} MB."
+
+msgid "Файл більший за {n} МБ."
+msgstr "The file is larger than {n} MB."
+
+msgid "Файл завеликий."
+msgstr "The file is too large."
+
+msgid "Файл завеликий: до 5 МБ."
+msgstr "The file is too large: up to 5 MB."
+
+msgid "Файл не є JSON у UTF-8: {e}"
+msgstr "The file is not UTF-8 JSON: {e}"
+
+msgid "Файл технолога"
+msgstr "Technologist's file"
+
+msgid "Файл технолога (xlsx)"
+msgstr "Technologist's file (xlsx)"
+
+msgid "Факт витрат, рядок {i}: {e}"
+msgstr "Actual consumption, row {i}: {e}"
+
+msgid "Харчова цінність"
+msgstr "Nutrition facts"
+
+msgid "Харчова цінність на 100 г"
+msgstr "Nutrition per 100 g"
+
+msgid "Харчова цінність неповна: не в усієї сировини заповнено ккал, білки, жири й вуглеводи."
+msgstr "Nutrition facts are incomplete: not every raw material has kcal, protein, fat and carbohydrates filled in."
+
+msgid "Хто"
+msgstr "Who"
+
+msgid "Хтось (сподіваємось, ви) попросив відновити пароль до CakeERP."
+msgstr "Someone (hopefully you) asked to reset the CakeERP password."
+
+msgid "Цей email уже має інший користувач."
+msgstr "Another user already has this email."
+
+msgid "Цикл у складі: {path}."
+msgstr "Cycle in the composition: {path}."
+
+msgid "Цукор на СР, %"
+msgstr "Sugar on dry matter, %"
+
+msgid "Цукру не може бути більше, ніж сухих речовин."
+msgstr "Sugar cannot exceed dry matter."
+
+msgid "Ціна без ПДВ, ₴"
+msgstr "Price excl. VAT, ₴"
+
+msgid "Ціна була, ₴"
+msgstr "Price before, ₴"
+
+msgid "Ціна в документі, ₴"
+msgstr "Price in the document, ₴"
+
+msgid "Ціна на кінець, ₴"
+msgstr "Price at the end, ₴"
+
+msgid "Ціна на початок, ₴"
+msgstr "Price at the start, ₴"
+
+msgid "Ціна продажу без ПДВ, ₴"
+msgstr "Sale price excl. VAT, ₴"
+
+msgid "Ціна продажу, рядок {i}: {e}"
+msgstr "Sale price, row {i}: {e}"
+
+msgid "Ціна собівартості, ₴"
+msgstr "Costing price, ₴"
+
+msgid "Ціна стала, ₴"
+msgstr "Price after, ₴"
+
+msgid "Ціна, рядок {i}: {e}"
+msgstr "Price, row {i}: {e}"
+
+msgid "Ціна, ₴"
+msgstr "Price, ₴"
+
+msgid "Ціни"
+msgstr "Prices"
+
+msgid "Ціни закупівлі"
+msgstr "Purchase prices"
+
+msgid "Ціни сировини"
+msgstr "Raw material prices"
+
+msgid "Ціноутворення"
+msgstr "Pricing"
+
+msgid "Цієї сировини немає в складі проробки."
+msgstr "This ingredient is not in the trial's composition."
+
+msgid "Частка, %"
+msgstr "Share, %"
+
+msgid "Чернетка"
+msgstr "Draft"
+
+msgid "Чернетки рецептур"
+msgstr "Recipe drafts"
+
+msgid "Чинна"
+msgstr "Active"
+
+msgid "Чинна версія"
+msgstr "Approved version"
+
+msgid "Чинна рецептура"
+msgstr "Current recipe"
+
+msgid "Чинні"
+msgstr "Active"
+
+msgid "Чому змінилася собівартість"
+msgstr "Why the cost changed"
+
+msgid "Штрихкод"
+msgstr "Barcode"
+
+msgid "Що"
+msgstr "What"
+
+msgid "Що дорожчає"
+msgstr "What gets dearer"
+
+msgid "Щоб задати новий пароль, відкрийте посилання"
+msgstr "To set a new password, open the link"
+
+msgid "Щонайменше 8 символів, не лише цифри й не схожий на логін."
+msgstr "At least 8 characters, not only digits and not similar to the username."
+
+msgid "Щось пішло не так. Ми вже бачимо помилку в журналі; спробуйте оновити сторінку за хвилину."
+msgstr "Something went wrong. The error is already in our log; try reloading the page in a minute."
+
+msgid "Яйця"
+msgstr "Eggs"
+
+msgid "Як у системі"
+msgstr "System"
+
+msgid "Якщо ця пошта є в CakeERP, лист із посиланням уже в дорозі."
+msgstr "If this e-mail is in CakeERP, a letter with the link is on its way."
+
+msgid "аватар"
+msgstr "avatar"
+
+msgid "автор"
+msgstr "author"
+
+msgid "акт"
+msgstr "act"
+
+msgid "акт списання на проробку"
+msgstr "trial write-off act"
+
+msgid "акти списання на проробку"
+msgstr "trial write-off acts"
+
+msgid "активовано"
+msgstr "activated"
+
+msgid "алергени"
+msgstr "allergens"
+
+msgid "алергени перевірено"
+msgstr "allergens checked"
+
+msgid "бажана маржа, %"
+msgstr "target margin, %"
+
+msgid "брак"
+msgstr "defect"
+
+msgid "брак за місяць"
+msgstr "defects per month"
+
+msgid "брак за місяцями"
+msgstr "defects by month"
+
+msgid "брак замінника, %"
+msgstr "substitute defect, %"
+
+msgid "білки + жири + вуглеводи + клітковина = {total} г, більше 100 г"
+msgstr "protein + fat + carbs + fibre = {total} g, more than 100 g"
+
+msgid "білки на 100 г"
+msgstr "protein per 100 g"
+
+msgid "версій"
+msgstr "versions"
+
+msgid "версія"
+msgstr "version"
+
+msgid "версія рецептури"
+msgstr "recipe version"
+
+msgid "версії рецептур"
+msgstr "recipe versions"
+
+msgid "вид"
+msgstr "type"
+
+msgid "видалено"
+msgstr "deleted"
+
+msgid "вимкнено двофакторний вхід"
+msgstr "two-factor sign-in turned off"
+
+msgid "випуск"
+msgstr "output"
+
+msgid "випуск за місяць"
+msgstr "monthly output"
+
+msgid "випуск за місяцями"
+msgstr "output by month"
+
+msgid "випуск у документах"
+msgstr "output in documents"
+
+msgid "виріб"
+msgstr "product"
+
+msgid "виріб не знайдено в програмі"
+msgstr "product not found in the program"
+
+msgid "вихід більший за суму нетто"
+msgstr "yield is greater than the net total"
+
+msgid "вихід менший за масу сухих речовин"
+msgstr "the yield is less than the dry matter mass"
+
+msgid "вихід не задано або ≤ 0"
+msgstr "yield is not set or ≤ 0"
+
+msgid "вихід партії, г"
+msgstr "batch yield, g"
+
+msgid "вихідна рецептура"
+msgstr "source recipe"
+
+msgid "вуглеводи на 100 г"
+msgstr "carbohydrates per 100 g"
+
+msgid "вхід через Google"
+msgstr "signed in with Google"
+
+msgid "від'ємна ціна"
+msgstr "negative price"
+
+msgid "від'ємний термін придатності"
+msgstr "negative shelf life"
+
+msgid "відновлено пароль за листом"
+msgstr "password reset by e-mail"
+
+msgid "відхилено"
+msgstr "rejected"
+
+msgid "відходи"
+msgstr "waste"
+
+msgid "відходи, %"
+msgstr "waste, %"
+
+msgid "г"
+msgstr "g"
+
+msgid "група в 1С"
+msgstr "1C group"
+
+msgid "група варіантів"
+msgstr "variant group"
+
+msgid "дані технологічних карт"
+msgstr "tech card data"
+
+msgid "дані технологічної карти"
+msgstr "tech card data"
+
+msgid "дата"
+msgstr "date"
+
+msgid "дата ціни"
+msgstr "price date"
+
+msgid "дата ціни продажу"
+msgstr "sale price date"
+
+msgid "два й більше постачальники"
+msgstr "two or more suppliers"
+
+msgid "двофакторний вхід"
+msgstr "two-factor sign-in"
+
+msgid "деактивовано"
+msgstr "deactivated"
+
+msgid "джерело"
+msgstr "source"
+
+msgid "до зміни"
+msgstr "before"
+
+msgid "додаткові властивості з 1С"
+msgstr "additional properties from 1C"
+
+msgid "документ"
+msgstr "document"
+
+msgid "дія"
+msgstr "action"
+
+msgid "енергія на одиницю"
+msgstr "energy per unit"
+
+msgid "жири на 100 г"
+msgstr "fat per 100 g"
+
+msgid "журнал дій"
+msgstr "audit log"
+
+msgid "журнал обміну з 1С"
+msgstr "1C exchange log"
+
+msgid "за одиницю закупівлі; порожньо — з 1С"
+msgstr "per purchase unit; empty means the 1C price"
+
+msgid "завершено"
+msgstr "finished"
+
+msgid "залишок на дату"
+msgstr "stock as of"
+
+msgid "залишок на складах 1С"
+msgstr "stock in 1C warehouses"
+
+msgid "замінник сировини"
+msgstr "raw material substitute"
+
+msgid "замінники сировини"
+msgstr "raw material substitutes"
+
+msgid "запис журналу дій"
+msgstr "audit log entry"
+
+msgid "заповнено"
+msgstr "filled"
+
+msgid "зарплата на одиницю"
+msgstr "labour per unit"
+
+msgid "затверджено"
+msgstr "approved"
+
+msgid "затвердив"
+msgstr "approved by"
+
+msgid "звичайна ціна сировини"
+msgstr "usual price of the ingredient"
+
+msgid "змінено"
+msgstr "updated"
+
+msgid "змінено аватар"
+msgstr "avatar changed"
+
+msgid "змінено пароль"
+msgstr "password changed"
+
+msgid "змінено профіль"
+msgstr "profile changed"
+
+msgid "змінено рядки"
+msgstr "lines changed"
+
+msgid "змінні витрати на одиницю"
+msgstr "variable costs per unit"
+
+msgid "знімки собівартості"
+msgstr "cost snapshots"
+
+msgid "знімок собівартості"
+msgstr "cost snapshot"
+
+msgid "категорія"
+msgstr "category"
+
+msgid "категорії"
+msgstr "categories"
+
+msgid "кг"
+msgstr "kg"
+
+msgid "ключ зіставлення"
+msgstr "matching key"
+
+msgid "клітковина на 100 г"
+msgstr "fibre per 100 g"
+
+msgid "код"
+msgstr "code"
+
+msgid "код в 1С"
+msgstr "1C code"
+
+msgid "коментар"
+msgstr "comment"
+
+msgid "контур"
+msgstr "scope"
+
+msgid "користувач"
+msgstr "user"
+
+msgid "кількість"
+msgstr "quantity"
+
+msgid "кількість в одиницях закупівлі"
+msgstr "quantity in purchase units"
+
+msgid "кількість замінника"
+msgstr "substitute quantity"
+
+msgid "кількість ≤ 0 або сума < 0"
+msgstr "quantity ≤ 0 or amount < 0"
+
+msgid "л"
+msgstr "l"
+
+msgid "лічильники"
+msgstr "counters"
+
+msgid "м"
+msgstr "m"
+
+msgid "мало закупівель"
+msgstr "few purchases"
+
+msgid "марка в 1С"
+msgstr "brand in 1C"
+
+msgid "маса 1 шт, г"
+msgstr "mass of 1 pc, g"
+
+msgid "маса {a} г, а в рецептурі {b} г"
+msgstr "mass {a} g, but {b} g in the recipe"
+
+msgid "маса заміса, г"
+msgstr "batch mass, g"
+
+msgid "маса одиниці, г"
+msgstr "unit mass, g"
+
+msgid "мета проробки"
+msgstr "trial purpose"
+
+msgid "мл"
+msgstr "ml"
+
+msgid "мова інтерфейсу"
+msgstr "interface language"
+
+msgid "може містити"
+msgstr "may contain"
+
+msgid "мікотоксини й пестициди"
+msgstr "mycotoxins and pesticides"
+
+msgid "мікробіологічні показники"
+msgstr "microbiological parameters"
+
+msgid "містить лабораторний НФ"
+msgstr "contains a lab semi-finished product"
+
+msgid "місяць"
+msgstr "month"
+
+msgid "надіслано на затвердження"
+msgstr "submitted for approval"
+
+msgid "назва"
+msgstr "name"
+
+msgid "назва варіанта"
+msgstr "variant name"
+
+msgid "назва відрізняється: у програмі «{name}»"
+msgstr "name differs: “{name}” in the program"
+
+msgid "назва для етикетки"
+msgstr "name on the label"
+
+msgid "назва у джерелі"
+msgstr "name in the source"
+
+msgid "назви для етикетки"
+msgstr "label name"
+
+msgid "найменування"
+msgstr "name"
+
+msgid "накладні, %"
+msgstr "overheads, %"
+
+msgid "напрям"
+msgstr "direction"
+
+msgid "напівфабрикат"
+msgstr "semi-finished product"
+
+msgid "напівфабрикат не знайдено"
+msgstr "semi-finished good not found"
+
+msgid "насичених жирів ({sat} г) більше, ніж жирів ({fat} г)"
+msgstr "saturated fat ({sat} g) exceeds fat ({fat} g)"
+
+msgid "насичені жири на 100 г"
+msgstr "saturated fat per 100 g"
+
+msgid "націнка, %"
+msgstr "markup, %"
+
+msgid "не вказано складник з алергеном: {name}"
+msgstr "an ingredient with an allergen is missing: {name}"
+
+msgid "не вказано тип ціни"
+msgstr "no price type"
+
+msgid "не чернетка або рецептуру не знайдено"
+msgstr "not a draft or the recipe is not found"
+
+msgid "не число: {v!r}"
+msgstr "not a number: {v!r}"
+
+msgid "невідома маса"
+msgstr "unknown mass"
+
+msgid "невідома одиниця «{unit}»"
+msgstr "unknown unit \"{unit}\""
+
+msgid "невідоме джерело «{source}»"
+msgstr "unknown source \"{source}\""
+
+msgid "невідомий алерген «{name}»"
+msgstr "unknown allergen “{name}”"
+
+msgid "невідомий вид «{kind}»"
+msgstr "unknown type \"{kind}\""
+
+msgid "невідомий вид продукції «{kind}»"
+msgstr "unknown product kind “{kind}”"
+
+msgid "немає"
+msgstr "none"
+
+msgid "немає або невірний {key}"
+msgstr "missing or invalid {key}"
+
+msgid "немає найменування"
+msgstr "no name"
+
+msgid "немає найменування продукції"
+msgstr "no product name"
+
+msgid "немає однозначної сировини з 1С — додайте синонім на екрані «Зіставлення з 1С»"
+msgstr "no unambiguous raw material from 1C: add an alias on the “Matching with 1C” screen"
+
+msgid "немає перерахунку одиниці в грами"
+msgstr "no unit-to-gram conversion"
+
+msgid "немає рядків нормативу"
+msgstr "no norm lines"
+
+msgid "немає ціни"
+msgstr "no price"
+
+msgid "неповна"
+msgstr "incomplete"
+
+msgid "неправильна контрольна цифра штрихкоду"
+msgstr "wrong barcode check digit"
+
+msgid "нестабільні"
+msgstr "volatile"
+
+msgid "номер"
+msgstr "number"
+
+msgid "номер ТІ"
+msgstr "TI number"
+
+msgid "норма"
+msgstr "norm"
+
+msgid "норма ≤ 0 для {item_guid}"
+msgstr "norm ≤ 0 for {item_guid}"
+
+msgid "нормативний документ"
+msgstr "normative document"
+
+msgid "об'єкт"
+msgstr "object"
+
+msgid "одиниць закупівлі в одиниці ціни"
+msgstr "purchase units in the price unit"
+
+msgid "одиницю перевірено"
+msgstr "unit checked"
+
+msgid "одиниця"
+msgstr "unit"
+
+msgid "одиниця ціни в джерелі"
+msgstr "price unit in the source"
+
+msgid "одиниця ціни продажу"
+msgstr "sale price unit"
+
+msgid "органолептика"
+msgstr "organoleptic properties"
+
+msgid "остання ціна"
+msgstr "last price"
+
+msgid "перевірених алергенів"
+msgstr "verified allergens"
+
+msgid "перевірка одиниці"
+msgstr "unit check"
+
+msgid "планова ціна продажу за 1 кг"
+msgstr "planned sale price per 1 kg"
+
+msgid "по батькові"
+msgstr "patronymic"
+
+msgid "повна"
+msgstr "complete"
+
+msgid "подано на затвердження"
+msgstr "submitted for approval"
+
+msgid "подія аналітики"
+msgstr "analytics event"
+
+msgid "поля вже заповнені"
+msgstr "the fields are already filled in"
+
+msgid "помилки"
+msgstr "errors"
+
+msgid "помірні"
+msgstr "moderate"
+
+msgid "порожньо — найменування"
+msgstr "empty — the item name"
+
+msgid "порожній склад"
+msgstr "empty composition"
+
+msgid "порядок не за спаданням маси: «{b}» стоїть раніше за «{a}»"
+msgstr "not in descending mass order: “{b}” comes before “{a}”"
+
+msgid "посада"
+msgstr "position"
+
+msgid "постачальник"
+msgstr "supplier"
+
+msgid "постачальник у проробці"
+msgstr "supplier in a trial"
+
+msgid "постачальники в проробках"
+msgstr "suppliers in trials"
+
+msgid "постійні витрати на одиницю"
+msgstr "fixed costs per unit"
+
+msgid "потребує перевірки"
+msgstr "needs review"
+
+msgid "походження"
+msgstr "origin"
+
+msgid "початок"
+msgstr "started"
+
+msgid "примітка"
+msgstr "note"
+
+msgid "причина"
+msgstr "reason"
+
+msgid "пробне випікання"
+msgstr "trial bake"
+
+msgid "пробні випікання"
+msgstr "trial bakes"
+
+msgid "проведено"
+msgstr "posted"
+
+msgid "провів"
+msgstr "posted by"
+
+msgid "проробка"
+msgstr "trial"
+
+msgid "проробки"
+msgstr "trials"
+
+msgid "пріоритет"
+msgstr "priority"
+
+msgid "підтверджено"
+msgstr "confirmed"
+
+msgid "після зміни"
+msgstr "after"
+
+msgid "рецептура"
+msgstr "recipe"
+
+msgid "рецептури"
+msgstr "recipes"
+
+msgid "рецептуру не знайдено"
+msgstr "recipe not found"
+
+msgid "розділи"
+msgstr "sections"
+
+msgid "роль"
+msgstr "role"
+
+msgid "рядки акта"
+msgstr "act lines"
+
+msgid "рядків"
+msgstr "lines"
+
+msgid "рядок {line}: {text}"
+msgstr "line {line}: {text}"
+
+msgid "рядок акта"
+msgstr "act line"
+
+msgid "рядок має бути об'єктом {...}"
+msgstr "a line must be an object {...}"
+
+msgid "рядок проробки"
+msgstr "trial line"
+
+msgid "рядок складу"
+msgstr "recipe line"
+
+msgid "сеанс обміну з 1С"
+msgstr "1C exchange session"
+
+msgid "синонім назви"
+msgstr "name alias"
+
+msgid "синоніми назв"
+msgstr "name aliases"
+
+msgid "сировина"
+msgstr "raw materials"
+
+msgid "сировина / упаковка"
+msgstr "raw material / packaging"
+
+msgid "сировина й матеріали на одиницю"
+msgstr "materials per unit"
+
+msgid "сировина й пакування"
+msgstr "raw materials and packaging"
+
+msgid "сировина та упаковка"
+msgstr "raw materials and packaging"
+
+msgid "сировину з ID «{id}» не знайдено"
+msgstr "raw material with ID “{id}” not found"
+
+msgid "сировину не знайдено"
+msgstr "raw material not found"
+
+msgid "скасовано проведення"
+msgstr "posting cancelled"
+
+msgid "склад (компоненти)"
+msgstr "composition (components)"
+
+msgid "склад проробки"
+msgstr "trial composition"
+
+msgid "склад рецептури"
+msgstr "recipe composition"
+
+msgid "складник"
+msgstr "component"
+
+msgid "собівартість 1 кг, база"
+msgstr "cost of 1 kg, baseline"
+
+msgid "собівартість 1С за місяць"
+msgstr "1C cost per month"
+
+msgid "собівартість 1С за місяцями"
+msgstr "1C cost by month"
+
+msgid "собівартість вручну, за кг"
+msgstr "manual cost, per kg"
+
+msgid "собівартість задано вручну (немає рецептури)"
+msgstr "cost set manually (no recipe)"
+
+msgid "собівартість одиниці"
+msgstr "unit cost"
+
+msgid "сповіщення на email"
+msgstr "email notifications"
+
+msgid "стабільні"
+msgstr "stable"
+
+msgid "стан"
+msgstr "state"
+
+msgid "статус"
+msgstr "status"
+
+msgid "створено"
+msgstr "created"
+
+msgid "сума"
+msgstr "amount"
+
+msgid "сухі речовини, %"
+msgstr "dry matter, %"
+
+msgid "сіль на 100 г"
+msgstr "salt per 100 g"
+
+msgid "телефон"
+msgstr "phone"
+
+msgid "тема оформлення"
+msgstr "colour theme"
+
+msgid "термін придатності, год"
+msgstr "shelf life, h"
+
+msgid "термін придатності, днів"
+msgstr "shelf life, days"
+
+msgid "технологічна інструкція"
+msgstr "technological instruction"
+
+msgid "технологічний процес"
+msgstr "process"
+
+msgid "технологічні інструкції"
+msgstr "technological instructions"
+
+msgid "тип"
+msgstr "type"
+
+msgid "тип ціни"
+msgstr "price type"
+
+msgid "тип ціни продажу в 1С"
+msgstr "sale price type in 1C"
+
+msgid "той самий штрихкод у «{names}»"
+msgstr "the same barcode in «{names}»"
+
+msgid "токсичні елементи"
+msgstr "toxic elements"
+
+msgid "у 1С не заповнено ЕАН"
+msgstr "EAN is empty in 1C"
+
+msgid "у 1С не заповнено вагу"
+msgstr "weight is empty in 1C"
+
+msgid "у 1С не заповнено термін придатності"
+msgstr "shelf life is empty in 1C"
+
+msgid "у напівфабрикату немає собівартості"
+msgstr "the semi-finished good has no cost"
+
+msgid "у напівфабрикату неповна собівартість"
+msgstr "the semi-finished good has incomplete cost"
+
+msgid "у складі немає: {names}"
+msgstr "missing in the composition: {names}"
+
+msgid "у файлі різні значення ({fields}; листи: {sheets})"
+msgstr "the file has different values ({fields}; sheets: {sheets})"
+
+msgid "увімкнено двофакторний вхід"
+msgstr "two-factor sign-in turned on"
+
+msgid "умови зберігання"
+msgstr "storage conditions"
+
+msgid "файл"
+msgstr "file"
+
+msgid "факт"
+msgstr "actual"
+
+msgid "факт витрат за місяць"
+msgstr "actual consumption per month"
+
+msgid "факт витрат за місяцями"
+msgstr "actual consumption by month"
+
+msgid "фізико-хімічні показники"
+msgstr "physical and chemical parameters"
+
+msgid "харчової цінності"
+msgstr "nutrition facts"
+
+msgid "хто додав"
+msgstr "added by"
+
+msgid "хтось підняв ціну"
+msgstr "someone raised the price"
+
+msgid "цех"
+msgstr "shop floor"
+
+msgid "цикл у складі"
+msgstr "cycle in the composition"
+
+msgid "цукор ({sugar} %) більший за сухі речовини ({dry} %)"
+msgstr "sugar ({sugar} %) is above dry matter ({dry} %)"
+
+msgid "цукор більший за СР — пропущено"
+msgstr "sugar is greater than dry matter: skipped"
+
+msgid "цукор, %"
+msgstr "sugar, %"
+
+msgid "ціна"
+msgstr "price"
+
+msgid "ціна в аналітиці"
+msgstr "analytics price"
+
+msgid "ціна в джерелі"
+msgstr "price in the source"
+
+msgid "ціна в іншій одиниці"
+msgstr "price in another unit"
+
+msgid "ціна відрізняється від звичайної в рази"
+msgstr "price differs from the usual one many times over"
+
+msgid "ціна для сценарію"
+msgstr "scenario price"
+
+msgid "ціна з ПДВ"
+msgstr "price incl. VAT"
+
+msgid "ціна за одиницю без ПДВ"
+msgstr "unit price excl. VAT"
+
+msgid "ціна постачальника за одиницю закупівлі"
+msgstr "supplier price per purchase unit"
+
+msgid "ціна продажу"
+msgstr "sale price"
+
+msgid "ціни"
+msgstr "prices"
+
+msgid "ціни в аналітиці"
+msgstr "analytics prices"
+
+msgid "ціни продажу"
+msgstr "sale prices"
+
+msgid "час"
+msgstr "time"
+
+msgid "черга подій аналітики"
+msgstr "analytics event queue"
+
+msgid "чинна версія"
+msgstr "approved version"
+
+msgid "шт"
+msgstr "pcs"
+
+msgid "шт у партії"
+msgstr "pcs per batch"
+
+msgid "штрихкод (EAN)"
+msgstr "barcode (EAN)"
+
+msgid "штрихкод має містити лише цифри: «{ean}»"
+msgstr "the barcode must contain digits only: “{ean}”"
+
+msgid "штрихкоду немає в програмі; рецептуру знайдено за назвою"
+msgstr "the barcode is not in the program; the recipe was found by name"
+
+msgid "як на етикетці постачальника, через кому"
+msgstr "as on the supplier's label, comma-separated"
+
+msgid "є дешевший"
+msgstr "a cheaper one exists"
+
+msgid "є сировина, не зіставлена з 1С"
+msgstr "has raw materials not matched with 1C"
+
+msgid "ідентифікатор об'єкта"
+msgstr "object ID"
+
+msgid "ідентифікатор пакета 1С"
+msgstr "1C package ID"
+
+msgid "імпортовано"
+msgstr "imported"
+
+msgid "№"
+msgstr "No."
+
+msgid "№ рецептури"
+msgstr "recipe No."

@@ -1,0 +1,35 @@
+# Prometheus і Alertmanager поруч із production-стеком (власний сервер, docs/MONITORING.md):
+#   echo "$METRICS_TOKEN" > deploy/monitoring/metrics_token
+#   docker compose -f docker-compose.prod.yml -f deploy/monitoring/docker-compose.monitoring.yml up -d
+# Інтерфейс Prometheus з алертами — http://localhost:9090, Alertmanager — http://localhost:9093 (лише з цієї машини,
+# через SSH-тунель). Листи про алерти — на ALERT_EMAIL_TO з .env через той самий SMTP (EMAIL_*), що й листи Django.
+# Шляхи — від кореня репозиторію.
+services:
+  prometheus:
+    image: prom/prometheus:v3.8.0
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=15d
+    volumes:
+      - ./deploy/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deploy/monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - ./deploy/monitoring/metrics_token:/etc/prometheus/metrics_token:ro
+      - promdata:/prometheus
+    ports: ["127.0.0.1:9090:9090"]
+    depends_on: [backend, alertmanager]
+
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    restart: unless-stopped
+    env_file: .env
+    entrypoint: ["/bin/sh", "/etc/alertmanager/start.sh"]
+    volumes:
+      - ./deploy/monitoring/alertmanager.yml:/etc/alertmanager/template.yml:ro
+      - ./deploy/monitoring/alertmanager-start.sh:/etc/alertmanager/start.sh:ro
+      - amdata:/alertmanager
+    ports: ["127.0.0.1:9093:9093"]
+
+volumes:
+  promdata:
+  amdata:

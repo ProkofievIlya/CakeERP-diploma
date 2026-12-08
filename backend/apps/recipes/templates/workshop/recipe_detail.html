@@ -1,0 +1,56 @@
+{% extends "workshop/base.html" %}{% load i18n %}
+{% block title %}{{ recipe.name }}{% endblock %}
+{% block content %}
+<p class="no-print"><a href="{% url 'workshop:recipes' %}">← {% translate "Усі рецептури" %}</a></p>
+<div style="display:flex; gap:20px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap">
+  <div>
+    <h1>{{ recipe.name }}</h1>
+    <p class="muted">
+      {{ recipe.get_kind_display }}{% if recipe.code %} · {% translate "код" %} {{ recipe.code }}{% endif %}
+      {% if version %} · {% translate "чинна версія" %} № {{ version.no }}{% endif %}
+    </p>
+    {% if recipe.storage %}<p>{% translate "Умови зберігання" %}: {{ recipe.storage }}</p>{% endif %}
+    {% if recipe.shelf_life_hours %}<p>{% translate "Термін придатності, год" %}: {{ recipe.shelf_life_hours }}</p>{% endif %}
+  </div>
+  <figure style="margin:0; text-align:center" aria-label="{% translate 'QR-код цієї сторінки' %}">
+    {{ qr }}
+    <figcaption class="muted" style="font-size:12px">{% translate "Скануйте, щоб відкрити чинну версію" %}</figcaption>
+  </figure>
+</div>
+{% if version %}
+<form class="card no-print" method="get" style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+  <label for="kg">{% translate "Заміс, кг" %}</label>
+  <input id="kg" name="kg" inputmode="decimal" value="{{ target_kg_text }}" style="width:140px">
+  <button class="primary" type="submit">{% translate "Перерахувати" %}</button>
+  <button class="primary" type="button" onclick="window.print()">{% translate "Друк" %}</button>
+</form>
+{% for sec in sections %}
+<section class="card">
+  <h2 style="margin:0 0 4px; font-size:19px">{{ sec.name }}</h2>
+  <p class="muted" style="margin:0 0 10px">{% translate "Потрібно на заміс, кг" %}: {{ sec.need_kg|default:"—" }}</p>
+  <table>
+    <thead><tr><th>{% translate "Складник" %}</th><th class="num">{% translate "Кількість" %}</th><th>{% translate "Од." %}</th></tr></thead>
+    <tbody>
+    {% for ln in sec.lines %}
+      <tr>
+        <td>{% if ln.type == "SEMI" and ln.ref %}<a href="{% url 'workshop:recipe' ln.ref %}">{{ ln.name }}</a>{% else %}{{ ln.name }}{% endif %}</td>
+        <td class="num">{{ ln.qty|default:"—" }}</td>
+        <td>{% if ln.unit == "kg" %}{% translate "кг" %}{% else %}{% translate "шт" %}{% endif %}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="3" class="muted">{% translate "Склад не задано." %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endfor %}
+{% if version.process %}
+<section class="card">
+  <h2 style="margin:0 0 8px; font-size:19px">{% translate "Технологічний процес" %}</h2>
+  <div style="white-space:pre-line">{{ version.process }}</div>
+</section>
+{% endif %}
+{% else %}
+<div class="card"><p>{% translate "У рецептури ще немає чинної версії: технолог має її затвердити." %}</p></div>
+{% endif %}
+{% endblock %}

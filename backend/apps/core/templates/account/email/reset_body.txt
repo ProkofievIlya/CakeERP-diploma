@@ -1,0 +1,10 @@
+{% load i18n %}{% autoescape off %}{% translate "Вітаємо" %}, {{ user.get_full_name|default:user.get_username }}!
+
+{% translate "Хтось (сподіваємось, ви) попросив відновити пароль до CakeERP." %}
+{% translate "Логін" %}: {{ user.get_username }}
+
+{% translate "Щоб задати новий пароль, відкрийте посилання" %}:
+{{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}
+
+{% translate "Посилання діє 3 дні й лише один раз. Якщо ви не просили відновлення, просто проігноруйте лист: пароль не зміниться." %}
+{% endautoescape %}

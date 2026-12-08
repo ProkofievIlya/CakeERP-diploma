@@ -1,0 +1,9 @@
+{% extends "account/base.html" %}{% load i18n %}
+{% block title %}{% translate "Сторінку не знайдено" %}{% endblock %}
+{% block content %}
+<h1>404 · {% translate "Сторінку не знайдено" %}</h1>
+<p>{% translate "Можливо, посилання застаріло або рецептуру прибрали з виробництва." %}</p>
+<p style="word-break:break-all; font-size:13px">{{ path }}</p>
+<a class="button" href="/">{% translate "На головну" %}</a>
+<a class="back" href="/api/workshop/">{% translate "Рецептури для цеху" %}</a>
+{% endblock %}

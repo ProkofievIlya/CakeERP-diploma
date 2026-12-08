@@ -1,0 +1,64 @@
+# Правила алертів CakeERP у форматі Prometheus (docs/MONITORING.md).
+# Підходять і для власного Prometheus (docker-compose.monitoring.yml), і для Grafana Cloud (імпорт правил).
+# Перевірка: promtool check rules alerts.yml && promtool test rules alerts.test.yml (задача CI monitoring).
+groups:
+  - name: cakeerp
+    rules:
+      - alert: CakeERPDown
+        expr: up{job="cakeerp"} == 0
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "CakeERP не відповідає на /api/metrics/ понад 5 хвилин"
+          description: "Перевірте контейнер backend на сервері (docker compose ps, logs) і /api/health/."
+
+      - alert: CakeERPDatabaseDown
+        expr: cakeerp_dependency_up{dependency="postgres"} == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "PostgreSQL недоступна для CakeERP"
+          description: "Програма не може працювати без основної бази. Перевірте контейнер postgres на сервері."
+
+      - alert: CakeERPRedisDown
+        expr: cakeerp_dependency_up{dependency="redis"} == 0
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Redis недоступний: кеш і фонові задачі не працюють"
+          description: "Програма працює повільніше; сповіщення й розклад Celery стоять."
+
+      - alert: CakeERPHighErrorRate
+        expr: |
+          sum(rate(cakeerp_http_requests_total{status="5xx"}[5m]))
+            / sum(rate(cakeerp_http_requests_total[5m])) > 0.05
+        for: 10m
+        labels: {severity: critical}
+        annotations:
+          summary: "Понад 5 % запитів до API закінчуються помилкою 5xx"
+          description: "Подробиці — у Sentry і в журналі за request_id."
+
+      - alert: CakeERPSlowResponses
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(cakeerp_http_request_duration_seconds_bucket[10m]))) > 1.5
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: "95-й перцентиль часу відповіді API понад 1,5 с"
+          description: "Поріг той самий, що в навантажувальному тесті. Повільні запити — WARNING у журналі apps.request."
+
+      - alert: OneCExchangeStale
+        expr: cakeerp_1c_last_import_age_seconds > 26 * 3600
+        for: 30m
+        labels: {severity: warning}
+        annotations:
+          summary: "Понад 26 годин не було завантаження з 1С"
+          description: "Ціни й номенклатура могли застаріти. Перевірте регламентне завдання обміну в 1С."
+
+      - alert: OneCExchangeFailed
+        expr: cakeerp_1c_last_import_ok == 0 and cakeerp_1c_last_import_age_seconds >= 0
+        for: 1h
+        labels: {severity: warning}
+        annotations:
+          summary: "Останнє завантаження з 1С пройшло з помилками"
+          description: "Журнал обміну: Інтеграція → Журнал обміну з 1С."

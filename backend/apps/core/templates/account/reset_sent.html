@@ -1,0 +1,8 @@
+{% extends "account/base.html" %}{% load i18n %}
+{% block title %}{% translate "Перевірте пошту" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Перевірте пошту" %}</h1>
+<div class="ok" role="status">{% translate "Якщо ця пошта є в CakeERP, лист із посиланням уже в дорозі." %}</div>
+<p>{% translate "Посилання діє 3 дні й лише один раз. Листа немає за кілька хвилин — перевірте «Спам» або зверніться до адміністратора." %}</p>
+<a class="back" href="/">{% translate "Повернутися до входу" %}</a>
+{% endblock %}

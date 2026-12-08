@@ -1,0 +1,24 @@
+Django>=5.2,<5.3
+djangorestframework==3.18.3
+djangorestframework-simplejwt==5.5.1
+django-filter==26.2
+django-cors-headers==4.9.0
+drf-spectacular==0.30.0
+psycopg[binary]==3.3.9
+celery==5.7.0
+redis==8.2.0
+reportlab==5.0.1  # printed costing and technological cards (PDF)
+openpyxl==3.1.5  # the technologist's workbook (xlsx)
+xlrd==2.0.2  # old binary .xls of the technologist (sign-off costing cards)
+defusedxml==0.7.1  # openpyxl parses xlsx XML through it (XXE, XML bombs)
+gunicorn==23.0.0
+# WebSockets (docs/ARCHITECTURE.md, «Живі події»): Django Channels, шар каналів у Redis, ASGI-воркер gunicorn
+channels==4.3.2
+channels-redis==4.3.0
+uvicorn[standard]==0.55.0
+uvicorn-worker==0.4.0
+cryptography==51.0.1  # RS256: the signature of a Google ID token (PyJWT, docs/DEPLOY.md «Вхід через Google»)
+sentry-sdk==3.0.2
+prometheus-client==0.26.0  # /api/metrics/ (docs/MONITORING.md)
+segno==1.6.6  # QR code on the workshop pages (apps/recipes/workshop.py)
+whitenoise==6.12.0  # static files (admin CSS) straight from gunicorn where no Nginx serves them

@@ -1,0 +1,172 @@
+{
+  "format": "cakeerp-1c/1",
+  "package_id": "demo-0001",
+  "base": "TEST_BASE",
+  "created": "2026-12-05T10:00:00",
+  "items": [
+    {
+      "guid": "demo-flour",
+      "name": "Борошно пшеничне в/г",
+      "code": "00-0001",
+      "group": "Сировина Цех1",
+      "unit": "кг",
+      "kind": "RAW",
+      "ean": "",
+      "shelf_life_days": 180
+    },
+    {
+      "guid": "demo-sugar",
+      "name": "Цукор білий",
+      "code": "00-0002",
+      "group": "Сировина Цех1",
+      "unit": "кг",
+      "kind": "RAW"
+    },
+    {
+      "guid": "demo-egg",
+      "name": "Меланж яєчний",
+      "code": "00-0003",
+      "group": "Сировина Цех1",
+      "unit": "кг",
+      "kind": "RAW",
+      "shelf_life_days": 10
+    },
+    {
+      "guid": "demo-box",
+      "name": "Коробка 200×200",
+      "code": "00-0100",
+      "group": "Упаковка",
+      "unit": "шт",
+      "kind": "PACK"
+    },
+    {
+      "guid": "demo-biscuit",
+      "name": "Бісквіт демонстраційний",
+      "code": "00-0500",
+      "group": "Напівфабрикати",
+      "unit": "кг",
+      "kind": "PRODUCT"
+    },
+    {
+      "guid": "demo-cake",
+      "name": "Тістечко демонстраційне",
+      "code": "00-0900",
+      "group": "Готова продукція",
+      "unit": "шт",
+      "kind": "PRODUCT",
+      "ean": "2000000000015",
+      "price_sale": "35.00",
+      "mass_kg": 0.1,
+      "brand": "Пирожные Классик",
+      "group_path": "Готова продукція",
+      "props": [
+        {
+          "name": "Срок годности, часы",
+          "value": "72"
+        },
+        {
+          "name": "Температура хранения",
+          "value": "+2...+6"
+        },
+        {
+          "name": "Нормативный документ",
+          "value": "ДСТУ 4803:2013"
+        }
+      ]
+    }
+  ],
+  "prices": [
+    {
+      "item_guid": "demo-flour",
+      "date": "2026-12-01",
+      "price_type": "Закупівельна",
+      "price": "15.40",
+      "unit": "кг"
+    },
+    {
+      "item_guid": "demo-sugar",
+      "date": "2026-12-01",
+      "price_type": "Закупівельна",
+      "price": "28.00",
+      "unit": "кг"
+    }
+  ],
+  "receipts": [
+    {
+      "guid": "demo-r1",
+      "number": "ПН-0001",
+      "date": "2026-12-02",
+      "supplier": "Демо-постачальник",
+      "lines": [
+        {
+          "item_guid": "demo-egg",
+          "qty": "20",
+          "sum": "1100.00"
+        },
+        {
+          "item_guid": "demo-box",
+          "qty": "500",
+          "sum": "2250.00"
+        }
+      ]
+    }
+  ],
+  "norms": [
+    {
+      "product_guid": "demo-cake",
+      "product_name": "Тістечко демонстраційне",
+      "unit": "шт",
+      "piece_mass_kg": "0.1",
+      "date": "2026-12-04",
+      "lines": [
+        {
+          "item_guid": "demo-biscuit",
+          "qty": "0.08"
+        },
+        {
+          "item_guid": "demo-sugar",
+          "qty": "0.02"
+        },
+        {
+          "item_guid": "demo-box",
+          "qty": "1"
+        }
+      ]
+    },
+    {
+      "product_guid": "demo-biscuit",
+      "product_name": "Бісквіт демонстраційний",
+      "unit": "кг",
+      "date": "2026-12-04",
+      "lines": [
+        {
+          "item_guid": "demo-flour",
+          "qty": "0.35",
+          "waste_pct": "1"
+        },
+        {
+          "item_guid": "demo-sugar",
+          "qty": "0.35"
+        },
+        {
+          "item_guid": "demo-egg",
+          "qty": "0.45"
+        }
+      ]
+    }
+  ],
+  "output": [
+    {
+      "product_guid": "demo-cake",
+      "month": "2026-11",
+      "qty": 1250,
+      "unit": "шт"
+    },
+    {
+      "product_guid": "demo-cake",
+      "month": "2026-10",
+      "qty": 1180,
+      "unit": "шт"
+    }
+  ]
+}

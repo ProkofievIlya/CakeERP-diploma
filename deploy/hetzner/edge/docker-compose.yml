@@ -1,0 +1,23 @@
+# Спільний вхід сервера: Caddy приймає 80/443, сам отримує сертифікати Let's Encrypt і передає запити
+# проєктам у мережі Docker «edge». Кожен проєкт — окремий файл sites/<назва>.caddy.
+# Запуск: cd /srv/apps/edge && docker compose up -d   ·   після зміни sites/: docker compose exec caddy caddy reload -c /etc/caddy/Caddyfile
+services:
+  caddy:
+    image: caddy:2.10
+    ports: ["80:80", "443:443", "443:443/udp"]
+    env_file: .env
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./sites:/etc/caddy/sites:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [edge]
+    restart: unless-stopped
+
+networks:
+  edge:
+    external: true
+
+volumes:
+  caddy_data:
+  caddy_config:

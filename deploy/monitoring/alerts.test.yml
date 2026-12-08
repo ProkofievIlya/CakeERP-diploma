@@ -1,0 +1,107 @@
+# Модульні тести правил: promtool test rules alerts.test.yml
+rule_files: [alerts.yml]
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'up{job="cakeerp"}'
+        values: "1 1 0x10"
+      - series: 'cakeerp_dependency_up{dependency="postgres"}'
+        values: "1x15"
+      - series: 'cakeerp_dependency_up{dependency="redis"}'
+        values: "0x15"
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: CakeERPDown
+        exp_alerts: []
+      - eval_time: 8m
+        alertname: CakeERPDown
+        exp_alerts:
+          - exp_labels: {severity: critical, job: cakeerp}
+            exp_annotations:
+              summary: "CakeERP не відповідає на /api/metrics/ понад 5 хвилин"
+              description: "Перевірте контейнер backend на сервері (docker compose ps, logs) і /api/health/."
+      - eval_time: 12m
+        alertname: CakeERPDatabaseDown
+        exp_alerts: []
+      - eval_time: 12m
+        alertname: CakeERPRedisDown
+        exp_alerts:
+          - exp_labels: {severity: warning, dependency: redis}
+            exp_annotations:
+              summary: "Redis недоступний: кеш і фонові задачі не працюють"
+              description: "Програма працює повільніше; сповіщення й розклад Celery стоять."
+
+  - interval: 1m
+    # 100 requests a minute, 10 of them 5xx (10 %)
+    input_series:
+      - series: 'cakeerp_http_requests_total{route="recipe-list",method="GET",status="2xx"}'
+        values: "0+90x30"
+      - series: 'cakeerp_http_requests_total{route="recipe-list",method="GET",status="5xx"}'
+        values: "0+10x30"
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: CakeERPHighErrorRate
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations:
+              summary: "Понад 5 % запитів до API закінчуються помилкою 5xx"
+              description: "Подробиці — у Sentry і в журналі за request_id."
+
+  - interval: 1m
+    # every request takes 1.5-5 s
+    input_series:
+      - series: 'cakeerp_http_request_duration_seconds_bucket{le="1.5"}'
+        values: "0x40"
+      - series: 'cakeerp_http_request_duration_seconds_bucket{le="2.5"}'
+        values: "0+50x40"
+      - series: 'cakeerp_http_request_duration_seconds_bucket{le="5"}'
+        values: "0+100x40"
+      - series: 'cakeerp_http_request_duration_seconds_bucket{le="+Inf"}'
+        values: "0+100x40"
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: CakeERPSlowResponses
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "95-й перцентиль часу відповіді API понад 1,5 с"
+              description: "Поріг той самий, що в навантажувальному тесті. Повільні запити — WARNING у журналі apps.request."
+
+  - interval: 1m
+    # the last 1C import was 25 h ago and failed; after another hour the data is stale
+    input_series:
+      - series: "cakeerp_1c_last_import_age_seconds"
+        values: "90000+60x200"
+      - series: "cakeerp_1c_last_import_ok"
+        values: "0x200"
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: OneCExchangeStale
+        exp_alerts: []
+      - eval_time: 3h
+        alertname: OneCExchangeStale
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "Понад 26 годин не було завантаження з 1С"
+              description: "Ціни й номенклатура могли застаріти. Перевірте регламентне завдання обміну в 1С."
+      - eval_time: 2h
+        alertname: OneCExchangeFailed
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "Останнє завантаження з 1С пройшло з помилками"
+              description: "Журнал обміну: Інтеграція → Журнал обміну з 1С."
+
+  - interval: 1m
+    # no 1C import yet (-1) is not a failure
+    input_series:
+      - series: "cakeerp_1c_last_import_age_seconds"
+        values: "-1x120"
+      - series: "cakeerp_1c_last_import_ok"
+        values: "0x120"
+    alert_rule_test:
+      - eval_time: 2h
+        alertname: OneCExchangeFailed
+        exp_alerts: []

@@ -1,0 +1,17 @@
+# CakeERP: увесь сайт (фронтенд, /api, /ws, /labels-api) віддає Nginx контейнера web.
+# Макети етикеток до 300 МБ ідуть потоком, без буферизації.
+{$CAKEERP_HOST} {
+	encode zstd gzip
+	# браузер сам іде лише по https (рік); піддомени sslip.io чужі, тому без includeSubDomains
+	header Strict-Transport-Security "max-age=31536000"
+	request_body {
+		max_size 310MB
+	}
+	reverse_proxy cakeerp-web:80 {
+		flush_interval -1
+		# під час оновлення контейнер web кілька секунд перестворюється: Caddy чекає на нього до хвилини
+		# замість сторінки 502, користувач бачить лише довше завантаження
+		lb_try_duration 60s
+		lb_try_interval 1s
+	}
+}

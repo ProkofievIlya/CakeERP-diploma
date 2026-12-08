@@ -1,0 +1,52 @@
+# Доповнення docker-compose.prod.yml для власного сервера (Hetzner CPX12: 1 vCPU, 2 ГБ + swap 4 ГБ).
+# Порти 80/443 тримає спільний Caddy (deploy/hetzner/edge), тому web не відкриває порт назовні, а входить у мережу edge.
+# Запуск з кореня клону: docker compose -f docker-compose.prod.yml -f deploy/hetzner/docker-compose.hetzner.yml up -d --build
+services:
+  backend:
+    environment:
+      GUNICORN_WORKERS: ${GUNICORN_WORKERS:-2}
+
+  worker:
+    # один процес задач: на одному ядрі більше не пришвидшить, а пам'ять з'їсть
+    command: celery -A config worker -l info --concurrency 1
+    # фонові задачі поступаються процесором сайту й базі (вага 512 проти типових 1024), але не обмежені жорстко
+    cpu_shares: 512
+
+  labels:
+    # розпізнавання макетів (Tesseract/PP-OCR) — найважчий процес: під час перевірки сайт і база мають лишатися
+    # швидкими, тож вага процесора 256 (простоює — бере все ядро), а пам'ять — до 1,2 ГБ (+ своп до 2 ГБ загалом):
+    # аномальний макет уб'є лише сервіс етикеток (його перезапустить Docker), а не PostgreSQL
+    # переклад без DeepL: офлайн-моделі Argos/OPUS-MT, сервіс сам докачує їх у том на першому старті
+    build:
+      context: ./services/labels
+      args:
+        WITH_TRANSLATION: "1"
+    cpu_shares: 256
+    mem_limit: 1200m
+    memswap_limit: 2g
+    environment:
+      # одне ядро: одна перевірка за раз, Tesseract в один потік (інакше потоки OpenMP заважають один одному)
+      LABELS_WORKERS: ${LABELS_WORKERS:-1}
+      OMP_THREAD_LIMIT: ${OMP_THREAD_LIMIT:-1}
+      OMP_NUM_THREADS: ${OMP_THREAD_LIMIT:-1}
+      # 2 ГБ пам'яті: великі PDF браузер раструє сам, поле Tesseract до 8 Мп
+      LABELS_MAX_UPLOAD_MB: ${LABELS_MAX_UPLOAD_MB:-60}
+      LABELS_RASTER_MEGAPIXELS: ${LABELS_RASTER_MEGAPIXELS:-16}
+      LABEL_AUDIT_MAX_MEGAPIXELS: ${LABEL_AUDIT_MAX_MEGAPIXELS:-16}
+      LABEL_AUDIT_PANEL_MAX_MEGAPIXELS: ${LABEL_AUDIT_PANEL_MAX_MEGAPIXELS:-8}
+      LABEL_AUDIT_PADDLE_SIDE: ${LABEL_AUDIT_PADDLE_SIDE:-2000}
+      LABEL_AUDIT_PADDLE_REC_BATCH: ${LABEL_AUDIT_PADDLE_REC_BATCH:-1}
+      # ≈100–160 МБ на мову на диску; у пам'яті лише моделі однієї мови, поки йде переклад (~0,9 ГБ піку)
+      LABELS_TRANSLATION_MODELS: /app/data/translation_models
+      LABELS_TRANSLATION_DOWNLOAD: ${LABELS_TRANSLATION_DOWNLOAD:-de,pl,en,fr,it,es,nl,pt,cs,sk,ro,hu,bg,lt,lv,et,ru,tr}
+
+  web:
+    ports: !reset []
+    networks:
+      default:
+      edge:
+        aliases: [cakeerp-web]
+
+networks:
+  edge:
+    external: true

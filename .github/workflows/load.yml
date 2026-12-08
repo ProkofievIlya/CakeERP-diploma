@@ -1,0 +1,108 @@
+name: Load test
+# Short load run by hand (Actions → Load test → Run workflow) and at night, when main changed since the last green
+# nightly run (free Actions minutes are limited). Not on PRs any more: run it by hand on a branch when needed.
+# A runner is not the production server: the numbers are for comparing runs, docs/LOAD-TESTING.md
+on:
+  workflow_dispatch:
+    inputs:
+      users:
+        description: "Віртуальних користувачів"
+        default: "30"
+      duration:
+        description: "Тривалість (наприклад 60s, 3m)"
+        default: "60s"
+  schedule:
+    - cron: "37 2 * * *" # 04:37 за Києвом (зимовий час), після нічного CI
+
+concurrency:
+  group: load-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  changed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          run=true
+          if [ "$EVENT" = schedule ]; then
+            last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/load.yml/runs?event=schedule&status=success&per_page=1" \
+              --jq '.workflow_runs[0].head_sha // ""')
+            if [ "$last" = "$GITHUB_SHA" ]; then echo "main не змінився від $last — прогін пропущено"; run=false; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+  locust:
+    needs: changed
+    if: needs.changed.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: cakeerp
+          POSTGRES_USER: cakeerp
+          POSTGRES_PASSWORD: cakeerp
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U cakeerp" --health-interval 5s --health-retries 10
+      redis:
+        image: redis:8-alpine
+        ports: ["6379:6379"]
+    env:
+      POSTGRES_DB: cakeerp
+      POSTGRES_USER: cakeerp
+      POSTGRES_PASSWORD: cakeerp
+      POSTGRES_HOST: localhost
+      REDIS_URL: redis://localhost:6379/0
+      CELERY_EAGER: "1"
+      DJANGO_DEBUG: "0"
+      DJANGO_SECRET_KEY: load-test-secret-key-that-is-long-enough-0123456789abcdef
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      # the login limit protects from password guessing; every virtual user here signs in from one address
+      THROTTLE_ANON: 1000/min
+      THROTTLE_LOGIN: 1000/min
+      USERS: ${{ inputs.users || '30' }}
+      DURATION: ${{ inputs.duration || '60s' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r backend/requirements.txt -r loadtest/requirements.txt
+      - name: Database with the volume of a real plant
+        working-directory: backend
+        run: |
+          python manage.py migrate --noinput
+          python manage.py collectstatic --noinput -v 0
+          python manage.py seed_demo
+          python manage.py seed_load
+      - name: Gunicorn as in production (3 workers)
+        working-directory: backend
+        run: |
+          gunicorn config.wsgi --bind 127.0.0.1:8000 --workers 3 --timeout 60 --daemon
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/api/health/ && break; sleep 1; done
+      - name: Locust
+        working-directory: loadtest
+        run: >-
+          locust -f locustfile.py --headless -H http://127.0.0.1:8000
+          -u "$USERS" -r 5 -t "$DURATION" --only-summary --csv load --html load.html
+      - name: Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: load-report
+          path: loadtest/load*
+          retention-days: 14

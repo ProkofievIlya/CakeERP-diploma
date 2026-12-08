@@ -1,0 +1,31 @@
+.env
+__pycache__/
+*.pyc
+*.sqlite3
+.pytest_cache/
+backend/staticfiles/
+node_modules/
+frontend/dist/
+# business data from CakeLab — never commit
+*.db
+data/
+.coverage
+htmlcov/
+*.tsbuildinfo
+backups/
+# downloaded encrypted backups of the demo stand (docs/BACKUP.md)
+/backup/
+*.dump.gpg
+coverage.xml
+test-results/
+playwright-report/
+
+# load test results (docs/LOAD-TESTING.md)
+loadtest/load*.csv
+loadtest/load*.html
+deploy/monitoring/metrics_token
+dump.rdb
+
+# сервіс етикеток: тимчасові файли задач і кеш рушія
+services/labels/labels-data/
+services/labels/label_audit/translation_models/

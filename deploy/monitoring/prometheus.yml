@@ -1,0 +1,23 @@
+# Prometheus для CakeERP (docker-compose.monitoring.yml). Токен — той самий METRICS_TOKEN, що в .env бекенду:
+# Prometheus читає його з файлу /etc/prometheus/metrics_token (змонтовано з deploy/monitoring/metrics_token).
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+
+rule_files: [alerts.yml]
+
+# firing alerts go to Alertmanager, which e-mails them (alertmanager.yml)
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+scrape_configs:
+  - job_name: cakeerp
+    metrics_path: /api/metrics/
+    authorization:
+      type: Bearer
+      credentials_file: /etc/prometheus/metrics_token
+    static_configs:
+      # the backend service of docker-compose.prod.yml
+      - targets: ["backend:8000"]

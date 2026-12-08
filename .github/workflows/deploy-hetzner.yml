@@ -1,0 +1,47 @@
+name: Deploy Hetzner
+# Після кожного злиття в main код іде на власний сервер (як deploy/hetzner/upload.ps1 з ПК).
+# PR вливаються лише з зеленим CI, тож тут лише копіювання й update.sh: кілька хвилин на одному ядрі.
+# Секрети репозиторію: HETZNER_SSH_KEY (закритий ключ deploy-користувача), HETZNER_HOST (IP),
+# HETZNER_KNOWN_HOSTS (рядок `ssh-keyscan -t ed25519 <IP>`). Без секретів задача пропускається.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# a deploy never stops another halfway: the next one waits
+concurrency:
+  group: deploy-hetzner
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      HAS_KEY: ${{ secrets.HETZNER_SSH_KEY != '' }}
+    steps:
+      - name: Немає секретів — пропускаю
+        if: env.HAS_KEY != 'true'
+        run: echo "::notice::HETZNER_SSH_KEY не задано, сервер не оновлюється"
+      - uses: actions/checkout@v4
+        if: env.HAS_KEY == 'true'
+      - name: Ключ SSH
+        if: env.HAS_KEY == 'true'
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.HETZNER_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "${{ secrets.HETZNER_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+      - name: Код на сервер і update.sh
+        if: env.HAS_KEY == 'true'
+        env:
+          HOST: ${{ secrets.HETZNER_HOST }}
+        run: |
+          git archive --format=tar HEAD | ssh "deploy@$HOST" \
+            "mkdir -p /srv/apps/cakeerp && tar -xf - -C /srv/apps/cakeerp && sh /srv/apps/cakeerp/deploy/hetzner/update.sh"
+      - name: Сайт відповідає
+        if: env.HAS_KEY == 'true'
+        run: curl -fsS --retry 10 --retry-delay 6 --retry-all-errors https://cakeerp.example.com/api/health/

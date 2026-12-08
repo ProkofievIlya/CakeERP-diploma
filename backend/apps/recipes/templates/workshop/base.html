@@ -1,0 +1,60 @@
+{% load i18n %}{% get_current_language as LANG %}<!doctype html>
+<html lang="{{ LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>{% block title %}{% endblock %} · CakeERP</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --bg:#f6f3ef; --surface:#fff; --ink:#1f1915; --ink-2:#5f554c; --line:#dcd2c6; --accent:#c2410c;
+      --accent-hover:#a8380a; --soft:#fbeee6; --danger:#b42318; --danger-soft:#fde7e4; --ring:rgba(194,65,12,.22); }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#100d0b; --surface:#1a1613; --ink:#f3ece5; --ink-2:#b5aaa0; --line:#3a322b; --accent:#ea7a3f;
+        --accent-hover:#f08d58; --soft:#2a1d15; --danger:#ff8a7a; --danger-soft:#3a1d18; }
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    header { display:flex; align-items:center; gap:12px; padding:12px 20px; background:var(--surface);
+      border-bottom:1px solid var(--line); position:sticky; top:0; }
+    .logo { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--ink); text-decoration:none; }
+    .logo span { width:30px; height:30px; border-radius:9px; background:var(--accent); color:#fff; display:grid;
+      place-items:center; }
+    header .who { margin-left:auto; color:var(--ink-2); font-size:14px; }
+    header form { margin:0; }
+    .link { background:none; border:0; padding:0; color:var(--accent); font:inherit; font-size:14px; cursor:pointer; }
+    main { max-width:960px; margin:0 auto; padding:24px 20px 48px; }
+    h1 { font-size:26px; margin:0 0 6px; }
+    .muted { color:var(--ink-2); }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px; margin-top:16px; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { font-size:13px; color:var(--ink-2); font-weight:600; }
+    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    a { color:var(--accent); }
+    input, select { padding:10px 12px; border:1px solid var(--line); border-radius:10px; font:inherit;
+      background:var(--bg); color:var(--ink); }
+    input:focus, select:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 4px var(--ring); }
+    button.primary { padding:10px 16px; border:0; border-radius:10px; background:var(--accent); color:#fff; font:inherit;
+      font-weight:600; cursor:pointer; }
+    button.primary:hover { background:var(--accent-hover); }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; background:var(--soft); color:var(--accent);
+      font-size:13px; white-space:nowrap; }
+    .badge.off { background:var(--danger-soft); color:var(--danger); }
+    .pager { display:flex; gap:14px; justify-content:center; margin-top:18px; }
+    @media print { header, .no-print { display:none !important; } body { background:#fff; color:#000; }
+      .card { border:0; padding:0; } main { padding:0; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="{% url 'workshop:recipes' %}"><span aria-hidden="true">C</span>{% translate "CakeERP · цех" %}</a>
+    {% if user.is_authenticated %}
+      <span class="who">{{ user.get_full_name|default:user.username }}</span>
+      <form method="post" action="{% url 'workshop:logout' %}">{% csrf_token %}<button class="link" type="submit">{% translate "Вийти" %}</button></form>
+    {% endif %}
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

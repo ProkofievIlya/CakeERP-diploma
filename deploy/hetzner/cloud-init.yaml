@@ -1,0 +1,42 @@
+#cloud-config
+# Перший старт сервера Hetzner (Ubuntu 24.04): вставити в поле «Cloud config» під час створення сервера.
+# Що робить: користувач deploy із SSH-ключем, вхід лише за ключем (root і пароль вимкнено), Docker,
+# брандмауер ufw (22, 80, 443), fail2ban, автоматичні оновлення безпеки, swap 4 ГБ, часовий пояс Київ.
+# SSH-ключ підставляє сам Hetzner (обраний у формі ключ потрапляє до root; тут він копіюється до deploy).
+timezone: Europe/Kyiv
+package_update: true
+package_upgrade: true
+packages: [ca-certificates, curl, git, ufw, fail2ban, unattended-upgrades, htop, jq]
+
+users:
+  - default
+  - name: deploy
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/10-cakeerp.conf
+    content: |
+      PermitRootLogin no
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      AllowUsers deploy
+  - path: /etc/docker/daemon.json
+    content: |
+      {"log-driver": "local", "log-opts": {"max-size": "20m", "max-file": "5"}}
+
+runcmd:
+  - install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
+  - install -m 600 -o deploy -g deploy /root/.ssh/authorized_keys /home/deploy/.ssh/authorized_keys
+  - fallocate -l 4G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+  - echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  - curl -fsSL https://get.docker.com | sh
+  - usermod -aG docker deploy
+  - docker network create edge
+  - ufw default deny incoming && ufw allow 22/tcp && ufw allow 80/tcp && ufw allow 443/tcp && ufw allow 443/udp
+  - ufw --force enable
+  - systemctl enable --now fail2ban
+  - systemctl restart ssh
+  - install -d -o deploy -g deploy /srv/apps

@@ -1,0 +1,110 @@
+# Production: docker compose -f docker-compose.prod.yml up -d --build
+# Needs .env with DJANGO_DEBUG=0, a real DJANGO_SECRET_KEY, passwords, DJANGO_ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS.
+services:
+  postgres:
+    image: postgres:17
+    env_file: .env
+    volumes: [pgdata:/var/lib/postgresql/data]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    env_file: .env
+    # analytics: the SQLite file of DB 2, shared with the Celery worker that fills it
+    volumes: [static:/app/staticfiles, analytics:/app/data]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_started}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health/', timeout=4)"]
+      interval: 15s
+      start_period: 30s
+      retries: 5
+
+  worker:
+    build: ./backend
+    env_file: .env
+    command: celery -A config worker -l info
+    volumes: [analytics:/app/data]
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A config inspect ping -d celery@$$HOSTNAME --timeout 5 | grep -q pong"]
+      interval: 30s
+      start_period: 20s
+      retries: 3
+    depends_on:
+      backend: {condition: service_healthy}
+    restart: unless-stopped
+
+  beat:
+    build: ./backend
+    env_file: .env
+    command: celery -A config beat -l info -s /tmp/celerybeat-schedule
+    healthcheck: {disable: true}
+    depends_on:
+      backend: {condition: service_healthy}
+    restart: unless-stopped
+
+  # Flower (Celery monitoring) on demand: docker compose -f docker-compose.prod.yml --profile flower up -d flower
+  # Needs FLOWER_BASIC_AUTH=user:password in .env; listens on the server itself only (open it through an SSH tunnel)
+  flower:
+    image: mher/flower:2.1.0
+    profiles: [flower]
+    environment:
+      CELERY_BROKER_URL: redis://redis:6379/0
+      FLOWER_BASIC_AUTH: ${FLOWER_BASIC_AUTH:-}
+    ports: ["127.0.0.1:5555:5555"]
+    depends_on: [redis]
+    restart: unless-stopped
+
+  # Сервіс етикеток (FastAPI, services/labels); Nginx віддає його за адресою /labels-api/
+  labels:
+    build: ./services/labels
+    env_file: .env
+    environment:
+      LABELS_DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      LABELS_DB_SCHEMA: labels
+      LABELS_DJANGO_API: http://backend:8000/api
+      LABELS_DJANGO_HOST: localhost
+      LABELS_ROOT_PATH: /labels-api
+      # no public OpenAPI description of the label service in production
+      LABELS_DOCS: "0"
+    volumes: [labels:/app/data]
+    depends_on:
+      postgres: {condition: service_healthy}
+      backend: {condition: service_healthy}
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports: ["${HTTP_PORT:-80}:80"]
+    volumes: [static:/static:ro]
+    depends_on:
+      backend: {condition: service_healthy}
+      # only started, not healthy: nginx needs the name «labels» to resolve, and the label service warms up its
+      # OCR models for ~30 s; waiting for that kept the whole site down on every deploy
+      labels: {condition: service_started}
+    restart: unless-stopped
+
+  backup:
+    image: postgres:17
+    env_file: .env
+    entrypoint: ["sh", "/backup.sh"]
+    volumes: ["./deploy/backup.sh:/backup.sh:ro", "./backups:/backups"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  analytics:
+  static:
+  labels:
